@@ -7,18 +7,16 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0d0d0d;color:#fff;padding:15px;padding-bottom:30px}
-/* LOGIN SCREEN */
 #loginScreen{max-width:400px;margin:60px auto 0;text-align:center}
 .login-logo{font-size:38px;font-weight:900;color:#00ff88}
 .login-logo span{color:#ffcc00}
 .login-box{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:22px;margin-top:20px}
 .login-box h3{font-size:18px;margin-bottom:8px}
 .login-box p{font-size:13px;color:#999;margin-bottom:15px}
-.login-box input{width:100%;padding:14px;border:1px solid #333;background:#0d0d0d;color:#fff;border-radius:12px;outline:none;font-size:14px;text-align:center}
+.login-box input{width:100%;padding:14px;border:1px solid #333;background:#0d0d0d;color:#fff;border-radius:12px;outline:none;font-size:14px;text-align:center;text-transform:uppercase}
 .login-btn{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;border:none;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:12px}
 .getkey-btn{background:#ffcc00;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;font-size:15px;margin-top:10px}
-#loginMsg{color:#ff4444;font-size:13px;margin-top:10px}
-/* PANEL */
+#loginMsg{font-size:13px;margin-top:10px}
 #panel{display:none}
 .key-box{border:1px solid #00ff88;border-radius:15px;padding:14px;display:flex;justify-content:space-between;align-items:center}
 .key-box b{color:#00ff88;font-size:16px}
@@ -53,40 +51,31 @@ body{background:#0d0d0d;color:#fff;padding:15px;padding-bottom:30px}
 </head>
 <body>
 
-<!-- ===== LOGIN SCREEN - KEY CHARA EITAI DEKHABE ===== -->
 <div id="loginScreen">
 <div class="login-logo">TAIMUN <span>FF GLORY</span></div>
 <p style="color:#999;margin-top:8px">🔥 Best Sensitivity & Config Panel 🔥</p>
 <div class="login-box">
 <h3>🔑 LOGIN WITH KEY</h3>
-<p>Key chara Panel khulbe na! Niche Key bosao</p>
+<p>Key chara Panel khulbe na!</p>
 <input id="keyInput" placeholder="Key bosao... TAIMUN-XXXX">
 <button class="login-btn" onclick="login()">🚀 LOGIN</button>
 <button class="getkey-btn" onclick="getKey()">🔑 GET KEY - FREE</button>
 <p id="loginMsg"></p>
-<p style="font-size:12px;color:#555">Key: TAIMUN-YTBR-WK6P-GGOE</p>
 </div>
 </div>
 
-<!-- ===== PANEL - KEY DILEI KHULBE ===== -->
 <div id="panel">
 <div class="key-box">
-<div><b>🔥 TAIMUN FF GLORY</b><p id="showKey">Key: TAIMUN-YTBR-WK6P-GGOE</p></div>
+<div><b>🔥 TAIMUN FF GLORY</b><p id="showKey">Key: ...</p></div>
 <div class="expiry">Expiry<b>4/30/2054, 9:29:43 PM</b></div>
 </div>
-
-<div class="notice">
-<h2>📣 LATEST UPDATE & NOTICE</h2>
-<p>🔥 <b>Welcome to TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p>
-</div>
-
+<div class="notice"><h2>📣 LATEST UPDATE & NOTICE</h2><p>🔥 <b>Welcome to TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p></div>
 <div class="grid">
 <div class="box" onclick="scrollToId('sensi')"><div class="icon">🎯</div><b>Sensitivity</b><p>Best Aim Setting</p></div>
 <div class="box" onclick="scrollToId('download')"><div class="icon">📥</div><b>Download</b><p>Files & Config</p></div>
 <div class="box" onclick="scrollToId('support')"><div class="icon">💬</div><b>Support</b><p>Help & Contact</p></div>
 <a href="https://t.me/Tw1xezz0" style="text-decoration:none;color:#fff"><div class="box"><div class="icon">📢</div><b>Updates</b><p>Telegram Channel</p></div></a>
 </div>
-
 <div class="card" id="sensi">
 <h3>🎯 BEST SENSITIVITY SETTINGS</h3>
 <div class="row"><span>General</span><span>190 - 200</span></div>
@@ -99,68 +88,47 @@ body{background:#0d0d0d;color:#fff;padding:15px;padding-bottom:30px}
 <div class="row" style="border:none"><span>DPI</span><span>480 - 600</span></div>
 <button class="copy-btn" onclick="copySensi()">📋 Copy Sensitivity</button>
 </div>
-
 <div class="card" id="download">
 <h3>📥 DOWNLOAD CENTER</h3>
 <div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
 <div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
 <div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
 </div>
-
-<div class="support" id="support">
-<h3>💬 NEED HELP? SUPPORT</h3>
-<p>Key Problem? Login Problem? Jekono Somossa?<br><b>Direct Message Korun 👇</b></p>
-<p style="color:#e0f7ff">Reply Time: 10 AM - 11 PM</p>
-</div>
-
-<div class="footer">
-<p>Developed By <b>TAIMUN FF</b></p>
-<p><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p>
-<p><a href="https://t.me/Taimunmalsofficial">Support: @Taimunmalsofficial</a></p>
-</div>
-
+<div class="support" id="support"><h3>💬 NEED HELP? SUPPORT</h3><p>Key Problem? Login Problem? Jekono Somossa?<br><b>Direct Message Korun 👇</b></p><p style="color:#e0f7ff">Reply Time: 10 AM - 11 PM</p></div>
+<div class="footer"><p>Developed By <b>TAIMUN FF</b></p><p><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p><p><a href="https://t.me/Taimunmalsofficial">Support: @Taimunmalsofficial</a></p></div>
 <button class="logout" onclick="logout()">Logout</button>
 </div>
 
 <script>
-// ===== KEY SYSTEM - LOCK 🔒 =====
-const CORRECT_KEY = "TAIMUN-YTBR-WK6P-GGOE";
-const VP_LINK = "https://vplink.in/taimun-key"; // Tomar VPLink
-
-// Jodi age login kora thake taile direct panel khulbe
-if(localStorage.getItem('taimun_login') === CORRECT_KEY){
-  showPanel();
-}
-// URL diye key asle auto login - ?key=TAIMUN-YTBR-WK6P-GGOE
+const VP_LINK = "https://t.me/Taimunmalsofficial";
+let saved = localStorage.getItem('taimun_login');
+if(saved && saved.startsWith("TAIMUN-")) showPanel(saved);
 let urlKey = new URLSearchParams(window.location.search).get('key');
-if(urlKey === CORRECT_KEY){
-  localStorage.setItem('taimun_login', urlKey);
-  showPanel();
+if(urlKey && urlKey.startsWith("TAIMUN-")){
+  localStorage.setItem('taimun_login', urlKey.trim().toUpperCase());
+  showPanel(urlKey.trim().toUpperCase());
 }
-
 function login(){
-  let k = document.getElementById('keyInput').value.trim();
-  if(k === CORRECT_KEY){
+  let k = document.getElementById('keyInput').value.trim().toUpperCase();
+  let msg = document.getElementById('loginMsg');
+  if(k.startsWith("TAIMUN-") && k.length >= 12){
     localStorage.setItem('taimun_login', k);
-    showPanel();
+    showPanel(k);
   } else {
-    document.getElementById('loginMsg').innerText = "❌ Vul Key! GET KEY chap diye Key nao!";
+    msg.style.color = "#ff4444";
+    msg.innerText = "❌ Vul Key! Admin theke sothik Key nao!";
   }
 }
-function showPanel(){
+function showPanel(key){
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('panel').style.display='block';
-  document.getElementById('showKey').innerText = "Key: " + CORRECT_KEY;
+  if(key) document.getElementById('showKey').innerText = "Key: " + key;
 }
-function logout(){
-  localStorage.removeItem('taimun_login');
-  location.reload();
-}
+function logout(){ localStorage.removeItem('taimun_login'); location.reload(); }
 function getKey(){ window.open(VP_LINK,'_blank'); }
 function copySensi(){
   let t = "General: 190-200\nRed Dot: 180-195\n2x Scope: 175-185\n4x Scope: 170-180\nSniper: 60-80\nFree Look: 200\nGyro: ON-200\nDPI: 480-600";
-  navigator.clipboard.writeText(t);
-  alert("✅ Sensitivity Copy Hoise!");
+  navigator.clipboard.writeText(t); alert("✅ Sensitivity Copy Hoise!");
 }
 function dl(){ window.open("https://t.me/TAIMUN_FILE_BOT?start=","_blank"); }
 function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
