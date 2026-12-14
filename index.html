@@ -11,13 +11,7 @@ h1{display:flex;align-items:center;justify-content:center;gap:6px;white-space:no
 h1 span{font-size:20px;-webkit-text-fill-color:initial}
 @keyframes rainbowText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 .box{border:3px solid #facc15;padding:22px;width:100%;max-width:400px;border-radius:16px;background:#0a0a0a;animation:borderRGB 3s linear infinite;box-shadow:0 0 25px #ff00ff55}
-@keyframes borderRGB{
-  0%{border-color:#ff0000;box-shadow:0 0 25px #ff0000}
-  25%{border-color:#ffea00;box-shadow:0 0 25px #ffea00}
-  50%{border-color:#00ff00;box-shadow:0 0 25px #00ff00}
-  75%{border-color:#00ffff;box-shadow:0 0 25px #00ffff}
-  100%{border-color:#ff00ff;box-shadow:0 0 25px #ff00ff}
-}
+@keyframes borderRGB{0%{border-color:#ff0000;box-shadow:0 0 25px #ff0000}25%{border-color:#ffea00;box-shadow:0 0 25px #ffea00}50%{border-color:#00ff00;box-shadow:0 0 25px #00ff00}75%{border-color:#00ffff;box-shadow:0 0 25px #00ffff}100%{border-color:#ff00ff;box-shadow:0 0 25px #ff00ff}}
 label{color:#22d3ee;font-size:15px}
 select,input{width:100%;padding:13px;background:#111;color:#fff;border:1px solid #444;border-radius:10px;margin:8px 0 14px;font-size:15px;outline:none}
 select:focus,input:focus{border-color:#00ffff;box-shadow:0 0 10px #00ffff}
@@ -25,7 +19,10 @@ h3{color:#22d3ee;animation:blink 1.5s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
 button{background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);background-size:300% 100%;color:#000;padding:15px;width:100%;border:none;border-radius:12px;font-weight:bold;font-size:18px;margin-top:8px;cursor:pointer;animation:rainbowText 2s linear infinite, btnPulse 1.2s infinite}
 @keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.getKeyBtn{background:#111 !important;color:#00ffff !important;border:1px solid #00ffff !important;animation:none !important}
+.verifyBtn{background:#00ff00 !important;animation:none !important}
 p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spacing:1px}
+.locked{opacity:.4;pointer-events:none}
 </style>
 </head>
 <body>
@@ -38,11 +35,58 @@ p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spac
 <input id="guild" placeholder="Ex: 3108071212">
 <label>Account</label>
 <select><option>4 Account</option></select>
+
+<!-- VP LINK KEY SYSTEM -->
+<div style="border:1px dashed #00ffff;padding:12px;border-radius:10px;margin-top:5px">
+<h3 style="text-align:center;margin:0">🔑 GET KEY - ADS COMPLETE KORO</h3>
+<button class="getKeyBtn" onclick="getKey()">📺 GET KEY (VP LINK)</button>
+<input id="userKey" placeholder="Key ekhane bosao... Ex: TAIMUN-XXXX">
+<button class="verifyBtn" onclick="verifyKey()">✅ VERIFY KEY</button>
+<p id="keyStatus" style="text-align:center;font-size:12px;color:#ffea00">Key chara START hobe na</p>
+</div>
+
+<div id="startArea" class="locked">
 <button onclick="goTelegram()">🚀 START PANEL</button>
+</div>
 <p class="footer">TAIMUN FF GLORY • PREMIUM PANEL</p>
 </div>
 </div>
 <script>
+// --- TOMAR VP LINK EKHANE BOSAO ---
+const VP_LINK = "https://vplink.in/your-link"; // <-- Eikhane tomar VP Link diba
+
+// --- TOMAR KEYS ---
+const VALID_KEYS = ["TAIMUN-2026","TAIMUN-VIP-1234","TAIMUN-PRO-9999","TAIMUN-FF-0001"];
+
+function getKey(){
+  // VP Link e niye jabe, Ads dekhle Key pabe
+  window.open(VP_LINK, "_blank");
+  alert("VP Link e Ads complete koro, tarpor Key paba! Key ta ene ekhane bosao.");
+}
+
+function verifyKey(){
+  let k = document.getElementById('userKey').value.trim();
+  if(VALID_KEYS.includes(k)){
+    document.getElementById('keyStatus').innerText = "✅ Key Thik Ache! START Khule Geche";
+    document.getElementById('keyStatus').style.color = "#00ff00";
+    document.getElementById('startArea').classList.remove('locked');
+    localStorage.setItem("taimun_key", k);
+    alert("Welcome 👑 Key Accepted!");
+  } else {
+    alert("❌ Wrong Key! Age VP Link theke Key niye aso");
+  }
+}
+
+window.onload = function(){
+  let saved = localStorage.getItem("taimun_key");
+  if(saved && VALID_KEYS.includes(saved)){
+    document.getElementById('userKey').value = saved;
+    document.getElementById('startArea').classList.remove('locked');
+    document.getElementById('keyStatus').innerText = "✅ Auto Login - Key Saved";
+    document.getElementById('keyStatus').style.color = "#00ff00";
+  }
+}
+
 function goTelegram(){
   let region = document.getElementById('region').value;
   let guild = document.getElementById('guild').value || '3108071212';
