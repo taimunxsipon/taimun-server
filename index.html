@@ -12,7 +12,6 @@ select,input{width:100%;padding:12px;background:#111;color:white;border:1px soli
 button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
 .yellow{color:#facc15}.green{color:#22ff88}.pink{color:#ff2d95}.cyan{color:#22d3ee}
 .filebox{border:1px dashed #facc15;padding:12px;text-align:center;margin:8px 0}
-.adminBtn{background:#222;color:#facc15;border:1px solid #facc15;padding:8px;width:100%;border-radius:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -24,56 +23,46 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
 
-<!-- NORMAL USER RA EITA DEKHBE NA, SUDHU ADMIN DEKHBE -->
-<div id="adminArea" style="display:none">
-<label>STEP 2 - ADMIN ONLY - CREATE 4 ACCOUNT</label>
+<label>STEP 2 - CREATE 4 ACCOUNT</label>
 <div class="filebox">
-<p>📁 Admin File Upload</p>
-<p style="font-size:12px;opacity:.6">Sudhu Admin upload dite parbe</p>
+<p>📁 File Upload</p>
 <input type="file" id="accFile" accept=".txt,.json">
 <p id="fileName" style="color:#22ff88;font-size:13px"></p>
-</div>
 </div>
 
 <label>Account Koyta?</label>
 <select><option>4 Account</option></select>
-<button onclick="start()">🚀 START PANEL</button>
 
-<!-- ADMIN LOGIN BUTTON -->
-<button class="adminBtn" onclick="adminLogin()">🔐 Admin Login</button>
-<p id="adminStatus" style="text-align:center;font-size:12px;opacity:.6">User Mode - Upload Locked</p>
+<!-- START PANEL DILE TELEGRAM E JABE -->
+<button onclick="goTelegram()">🚀 START PANEL</button>
+<p style="text-align:center;font-size:12px;opacity:.6;margin-top:8px">Click korlei @Taimunmalsofficial inbox e jabe</p>
 </div>
 
-<div class="box" id="dash" style="display:none">
+<div class="box">
 <h3 class="yellow">LIVE SUMMARY</h3>
-<p>Region: <span class="cyan" id="showRegion"></span> | Guild: <span class="yellow" id="showGuild"></span></p>
+<p>Region: <span class="cyan" id="showRegion">BD</span> | Guild: <span class="yellow" id="showGuild">3108071212</span></p>
 <p>Online Bots: <span class="green">4 / 4</span></p>
 <p>Groups Created: <span class="green">15</span></p>
 <p>Match Started: <span class="green">13 / ∞</span></p>
 <h3 class="pink">BOTS LIVE STATUS</h3>
-<div id="accList"></div>
+<div id="accList">
+<p>1. 9427569457 Lv2 <span class="pink">SEARCHING</span></p>
+<p>2. 9427569740 Lv2 <span class="pink">SEARCHING</span></p>
+<p>3. 9427569683 Lv2 <span class="pink">SEARCHING</span></p>
+<p>4. 9427569447 Lv2 <span class="pink">SEARCHING</span></p>
+</div>
 </div>
 
 <script>
-let uploadedAccounts = ["9427569457","9427569740","9427569683","9427569447"];
-let isAdmin = false;
-const ADMIN_PASS = "taimun123"; // <-- Tomar Admin Password
-
-function adminLogin(){
-  let p = prompt("Admin Password Dao:");
-  if(p === ADMIN_PASS){
-    isAdmin = true;
-    document.getElementById('adminArea').style.display='block';
-    document.getElementById('adminStatus').innerText = "✅ Admin Mode ON - Tumi ekhon File Upload dite parba";
-    document.getElementById('adminStatus').style.color = "#22ff88";
-    alert("Welcome Admin 👑");
-  } else {
-    alert("❌ Wrong Password! Tumi Admin na");
-  }
+function goTelegram(){
+  let region = document.getElementById('region').value;
+  let guild = document.getElementById('guild').value || '3108071212';
+  // Region + Guild niye Telegram e jabe, sathe message ready thakbe
+  let msg = "Hi TAIMUN 👑%0A%0ARegion: " + region + "%0AGuild ID: " + guild + "%0A4 Account Ready - START PANEL";
+  window.open("https://t.me/Taimunmalsofficial?text=" + msg, "_blank");
 }
 
 document.getElementById('accFile').addEventListener('change', function(e){
-  if(!isAdmin){ alert("Admin na, upload dite parba na"); return; }
   let file = e.target.files[0];
   if(!file) return;
   document.getElementById('fileName').innerText = "✅ Upload hoise: " + file.name;
@@ -81,24 +70,14 @@ document.getElementById('accFile').addEventListener('change', function(e){
   reader.onload = function(){
     let nums = reader.result.match(/\d{8,}/g);
     if(nums && nums.length >= 4){
-      uploadedAccounts = nums.slice(0,4);
-      localStorage.setItem("taimun_acc", JSON.stringify(uploadedAccounts));
-      alert("✅ Admin Upload Done:\n" + uploadedAccounts.join("\n"));
+      let html = "";
+      nums.slice(0,4).forEach((uid,i)=>{ html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`; });
+      document.getElementById('accList').innerHTML = html;
+      alert("✅ 4 Account Ready!");
     }
   };
   reader.readAsText(file);
 });
-
-function start(){
-  let saved = localStorage.getItem("taimun_acc");
-  if(saved) uploadedAccounts = JSON.parse(saved);
-  document.getElementById('showRegion').innerText = document.getElementById('region').value;
-  document.getElementById('showGuild').innerText = document.getElementById('guild').value || '3108071212';
-  let html = "";
-  uploadedAccounts.forEach((uid,i)=>{ html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`; });
-  document.getElementById('accList').innerHTML = html;
-  document.getElementById('dash').style.display='block';
-}
 </script>
 </body>
 </html>
