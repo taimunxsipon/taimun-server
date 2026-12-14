@@ -9,9 +9,8 @@ body{background:black;color:white;font-family:monospace;padding:15px}
 h1{color:#facc15;text-align:center;font-size:28px}
 label{color:#22d3ee}
 select,input{width:100%;padding:12px;background:#111;color:white;border:1px solid #facc15;border-radius:8px;margin:8px 0;box-sizing:border-box}
-button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
+button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold;font-size:16px}
 .yellow{color:#facc15}.green{color:#22ff88}.pink{color:#ff2d95}.cyan{color:#22d3ee}
-.filebox{border:1px dashed #facc15;padding:12px;text-align:center;margin:8px 0}
 </style>
 </head>
 <body>
@@ -20,64 +19,37 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <div class="box">
 <h3 class="cyan">STEP 1 - SELECT REGION</h3>
 <select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
+
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
-
-<label>STEP 2 - CREATE 4 ACCOUNT</label>
-<div class="filebox">
-<p>📁 File Upload</p>
-<input type="file" id="accFile" accept=".txt,.json">
-<p id="fileName" style="color:#22ff88;font-size:13px"></p>
-</div>
 
 <label>Account Koyta?</label>
 <select><option>4 Account</option></select>
 
-<!-- START PANEL DILE TELEGRAM E JABE -->
 <button onclick="goTelegram()">🚀 START PANEL</button>
-<p style="text-align:center;font-size:12px;opacity:.6;margin-top:8px">Click korlei @Taimunmalsofficial inbox e jabe</p>
 </div>
 
 <div class="box">
 <h3 class="yellow">LIVE SUMMARY</h3>
-<p>Region: <span class="cyan" id="showRegion">BD</span> | Guild: <span class="yellow" id="showGuild">3108071212</span></p>
+<p>Region: <span class="cyan">BD</span> | Guild: <span class="yellow">3108071212</span></p>
 <p>Online Bots: <span class="green">4 / 4</span></p>
 <p>Groups Created: <span class="green">15</span></p>
 <p>Match Started: <span class="green">13 / ∞</span></p>
 <h3 class="pink">BOTS LIVE STATUS</h3>
-<div id="accList">
 <p>1. 9427569457 Lv2 <span class="pink">SEARCHING</span></p>
 <p>2. 9427569740 Lv2 <span class="pink">SEARCHING</span></p>
 <p>3. 9427569683 Lv2 <span class="pink">SEARCHING</span></p>
 <p>4. 9427569447 Lv2 <span class="pink">SEARCHING</span></p>
-</div>
 </div>
 
 <script>
 function goTelegram(){
   let region = document.getElementById('region').value;
   let guild = document.getElementById('guild').value || '3108071212';
-  // Region + Guild niye Telegram e jabe, sathe message ready thakbe
   let msg = "Hi TAIMUN 👑%0A%0ARegion: " + region + "%0AGuild ID: " + guild + "%0A4 Account Ready - START PANEL";
+  // Soja Telegram er Message box e niye jabe
   window.open("https://t.me/Taimunmalsofficial?text=" + msg, "_blank");
 }
-
-document.getElementById('accFile').addEventListener('change', function(e){
-  let file = e.target.files[0];
-  if(!file) return;
-  document.getElementById('fileName').innerText = "✅ Upload hoise: " + file.name;
-  let reader = new FileReader();
-  reader.onload = function(){
-    let nums = reader.result.match(/\d{8,}/g);
-    if(nums && nums.length >= 4){
-      let html = "";
-      nums.slice(0,4).forEach((uid,i)=>{ html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`; });
-      document.getElementById('accList').innerHTML = html;
-      alert("✅ 4 Account Ready!");
-    }
-  };
-  reader.readAsText(file);
-});
 </script>
 </body>
 </html>
