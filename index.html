@@ -4,26 +4,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAIMUN FF GLORY 👑</title>
 <style>
-body{background:black;color:white;font-family:monospace;padding:15px;display:flex;justify-content:center;align-items:center;min-height:90vh}
-.box{border:2px solid #facc15;padding:20px;margin:10px 0;width:100%;max-width:400px}
-h1{color:#facc15;text-align:center;font-size:28px}
-label{color:#22d3ee}
-select,input{width:100%;padding:12px;background:#111;color:white;border:1px solid #facc15;border-radius:8px;margin:8px 0;box-sizing:border-box}
-button{background:#facc15;color:black;padding:14px;width:100%;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
-.cyan{color:#22d3ee}
+*{box-sizing:border-box}
+body{background:#000;color:#fff;font-family:monospace;padding:15px;display:flex;justify-content:center;align-items:center;min-height:90vh;margin:0;overflow-x:hidden}
+
+/* Background e halka RGB glow */
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 0%, #ff00ff22, transparent 50%), radial-gradient(circle at 50% 100%, #00ffff22, transparent 50%);pointer-events:none}
+
+h1{
+  text-align:center;font-size:30px;margin:5px 0 20px;line-height:1.2;
+  background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:rainbowText 3s linear infinite;
+  filter:drop-shadow(0 0 10px #ffea00);
+}
+@keyframes rainbowText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
+/* Box er Border bar bar rong change hobe */
+.box{
+  border:3px solid #facc15;padding:22px;width:100%;max-width:400px;border-radius:16px;background:#0a0a0a;
+  animation:borderRGB 3s linear infinite;
+  box-shadow:0 0 25px #ff00ff55;
+}
+@keyframes borderRGB{
+  0%{border-color:#ff0000;box-shadow:0 0 25px #ff0000}
+  25%{border-color:#ffea00;box-shadow:0 0 25px #ffea00}
+  50%{border-color:#00ff00;box-shadow:0 0 25px #00ff00}
+  75%{border-color:#00ffff;box-shadow:0 0 25px #00ffff}
+  100%{border-color:#ff00ff;box-shadow:0 0 25px #ff00ff}
+}
+
+label{color:#22d3ee;font-size:15px}
+select,input{
+  width:100%;padding:13px;background:#111;color:#fff;
+  border:1px solid #444;border-radius:10px;margin:8px 0 14px;font-size:15px;outline:none;
+}
+select:focus,input:focus{border-color:#00ffff;box-shadow:0 0 10px #00ffff}
+
+h3{color:#22d3ee;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* START Button - RGB Glow */
+button{
+  background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);
+  background-size:300% 100%;
+  color:#000;padding:15px;width:100%;border:none;border-radius:12px;
+  font-weight:bold;font-size:18px;margin-top:8px;cursor:pointer;
+  animation:rainbowText 2s linear infinite, btnPulse 1.2s infinite;
+}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+button:active{transform:scale(0.97)}
+
+p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spacing:1px}
 </style>
 </head>
 <body>
-<div>
+<div style="width:100%;max-width:400px">
 <h1>👑 TAIMUN FF GLORY 👑</h1>
 <div class="box">
-<h3 class="cyan">STEP 1 - SELECT REGION</h3>
+<h3>STEP 1 - SELECT REGION</h3>
 <select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
 <label>Account Koyta?</label>
 <select><option>4 Account</option></select>
 <button onclick="goTelegram()">🚀 START PANEL</button>
+<p class="footer">TAIMUN FF GLORY • PREMIUM PANEL</p>
 </div>
 </div>
 <script>
