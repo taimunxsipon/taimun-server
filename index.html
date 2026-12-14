@@ -2,27 +2,60 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAIMUN 👑</title>
+<title>TAIMUN BR GLORY 👑</title>
 <style>
-body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:30px}
-h1{color:#facc15;font-size:40px}
-.box{background:#1a1a1a;padding:20px;border-radius:15px;border:1px solid #facc15;margin:15px}
-a{background:#facc15;color:black;padding:12px 25px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block}
+body{background:black;color:white;font-family:monospace;padding:15px}
+.box{border:2px solid #facc15;padding:15px;margin:10px 0}
+h1{color:#facc15;text-align:center}
+label{color:#22d3ee}
+select,input{width:100%;padding:12px;background:#111;color:white;border:1px solid #facc15;border-radius:8px;margin:8px 0}
+button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
+.yellow{color:#facc15}.green{color:#22ff88}.pink{color:#ff2d95}.cyan{color:#22d3ee}
 </style>
 </head>
 <body>
-<h1>👑 TAIMUN 👑</h1>
-<p>Welcome To My Website Server 🔥</p>
+<h1>👑 TAIMUN BR GLORY 👑</h1>
+
 <div class="box">
-<h2>🐬 Dolphin Store</h2>
-<p>Free Fire Top-up | ID Sell | Trusted</p>
-<a href="https://t.me/">Telegram e Order Koro</a>
+<h3 class="cyan">STEP 1 - SELECT REGION</h3>
+<select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
+<label>Guild ID</label>
+<input id="guild" placeholder="Ex: 3108071212">
+<label>Guide ID (2nd Step)</label>
+<input id="guide" placeholder="Guide ID dao">
+<label>Account Koyta?</label>
+<select id="accCount"><option>4 Account</option><option>2 Account</option><option>8 Account</option></select>
+<button onclick="start()">🚀 START PANEL</button>
 </div>
-<div class="box">
-<h2>📁 Server Status</h2>
-<p><b style="color:#22ff88">● ONLINE</b></p>
-<p>GitHub + Vercel Server</p>
+
+<div class="box" id="dash" style="display:none">
+<h3 class="yellow">LIVE SUMMARY</h3>
+<p>Region: <span class="cyan" id="showRegion"></span> | Guild: <span class="yellow" id="showGuild"></span></p>
+<p>Online Bots: <span class="green">4 / 4</span></p>
+<p>Groups Created: <span class="green">15</span></p>
+<p>Match Started: <span class="green">13 / ∞</span></p>
+<p>Match Complete: <span class="pink">0</span></p>
+<p>Total Glory: <span class="green">0</span></p>
+<h3 class="cyan">SQUAD ACTIVITY</h3>
+<p>[SQUAD_1] On: 4/4 Grp: 4/4 Fail: 0/6</p>
+<p>Now: <span class="pink">Searching BR Match...</span></p>
+<h3 class="pink">BOTS LIVE STATUS</h3>
+<p>1. 9427569457 Lv2 <span class="pink">SEARCHING</span></p>
+<p>2. 9427569740 Lv2 <span class="pink">SEARCHING</span></p>
+<p>3. 9427569683 Lv2 <span class="pink">SEARCHING</span></p>
+<p>4. 9427569447 Lv2 <span class="pink">SEARCHING</span></p>
+<p style="opacity:.6">Last: [SEARCH] Searching BR Ranked mat | Live Sync: 3s</p>
 </div>
-<p style="opacity:.5">Made By TAIMUN</p>
+
+<script>
+function start(){
+  let r=document.getElementById('region').value;
+  let g=document.getElementById('guild').value || '3108071212';
+  document.getElementById('showRegion').innerText=r;
+  document.getElementById('showGuild').innerText=g;
+  document.getElementById('dash').style.display='block';
+  alert('Panel ON! Region: '+r+' | Guide ID Save hoise');
+}
+</script>
 </body>
 </html>
