@@ -36,11 +36,10 @@ p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spac
 <label>Account</label>
 <select><option>4 Account</option></select>
 
-<!-- VP LINK KEY SYSTEM -->
 <div style="border:1px dashed #00ffff;padding:12px;border-radius:10px;margin-top:5px">
 <h3 style="text-align:center;margin:0">🔑 GET KEY - ADS COMPLETE KORO</h3>
 <button class="getKeyBtn" onclick="getKey()">📺 GET KEY (VP LINK)</button>
-<input id="userKey" placeholder="Key ekhane bosao... Ex: TAIMUN-XXXX">
+<input id="userKey" placeholder="Key ekhane bosao... Ex: TAIMUN-2026">
 <button class="verifyBtn" onclick="verifyKey()">✅ VERIFY KEY</button>
 <p id="keyStatus" style="text-align:center;font-size:12px;color:#ffea00">Key chara START hobe na</p>
 </div>
@@ -52,18 +51,13 @@ p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spac
 </div>
 </div>
 <script>
-// --- TOMAR VP LINK EKHANE BOSAO ---
-const VP_LINK = "https://vplink.in/your-link"; // <-- Eikhane tomar VP Link diba
-
-// --- TOMAR KEYS ---
+const VP_LINK = "https://vplink.in/iXrSh";
 const VALID_KEYS = ["TAIMUN-2026","TAIMUN-VIP-1234","TAIMUN-PRO-9999","TAIMUN-FF-0001"];
 
 function getKey(){
-  // VP Link e niye jabe, Ads dekhle Key pabe
   window.open(VP_LINK, "_blank");
-  alert("VP Link e Ads complete koro, tarpor Key paba! Key ta ene ekhane bosao.");
+  alert("VP Link e Ads complete koro, tarpor abar ekhane fire asba! Key Auto Verify hoye jabe.");
 }
-
 function verifyKey(){
   let k = document.getElementById('userKey').value.trim();
   if(VALID_KEYS.includes(k)){
@@ -72,12 +66,18 @@ function verifyKey(){
     document.getElementById('startArea').classList.remove('locked');
     localStorage.setItem("taimun_key", k);
     alert("Welcome 👑 Key Accepted!");
-  } else {
-    alert("❌ Wrong Key! Age VP Link theke Key niye aso");
-  }
+  } else { alert("❌ Wrong Key! Age VP Link theke Key niye aso"); }
 }
-
 window.onload = function(){
+  let urlKey = new URLSearchParams(window.location.search).get("key");
+  if(urlKey && VALID_KEYS.includes(urlKey)){
+    document.getElementById('userKey').value = urlKey;
+    document.getElementById('keyStatus').innerText = "✅ Ads Complete! Key Auto Verify Hoise";
+    document.getElementById('keyStatus').style.color = "#00ff00";
+    document.getElementById('startArea').classList.remove('locked');
+    localStorage.setItem("taimun_key", urlKey);
+    return;
+  }
   let saved = localStorage.getItem("taimun_key");
   if(saved && VALID_KEYS.includes(saved)){
     document.getElementById('userKey').value = saved;
@@ -86,15 +86,12 @@ window.onload = function(){
     document.getElementById('keyStatus').style.color = "#00ff00";
   }
 }
-
 function goTelegram(){
   let region = document.getElementById('region').value;
   let guild = document.getElementById('guild').value || '3108071212';
   let msg = "Hi TAIMUN FF GLORY 👑\n\nRegion: " + region + "\nGuild ID: " + guild + "\n4 Account Ready - START PANEL";
   window.location.href = "tg://resolve?domain=Taimunmalsofficial&text=" + encodeURIComponent(msg);
-  setTimeout(function(){
-    window.open("https://t.me/Taimunmalsofficial?text=" + encodeURIComponent(msg), "_blank");
-  }, 800);
+  setTimeout(function(){ window.open("https://t.me/Taimunmalsofficial?text=" + encodeURIComponent(msg), "_blank"); }, 800);
 }
 </script>
 </body>
