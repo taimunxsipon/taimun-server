@@ -12,6 +12,7 @@ select,input{width:100%;padding:12px;background:#111;color:white;border:1px soli
 button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
 .yellow{color:#facc15}.green{color:#22ff88}.pink{color:#ff2d95}.cyan{color:#22d3ee}
 .filebox{border:1px dashed #facc15;padding:12px;text-align:center;margin:8px 0}
+.adminBtn{background:#222;color:#facc15;border:1px solid #facc15;padding:8px;width:100%;border-radius:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -20,22 +21,27 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <div class="box">
 <h3 class="cyan">STEP 1 - SELECT REGION</h3>
 <select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
-
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
 
-<label>STEP 2 - CREATE 4 ACCOUNT</label>
+<!-- NORMAL USER RA EITA DEKHBE NA, SUDHU ADMIN DEKHBE -->
+<div id="adminArea" style="display:none">
+<label>STEP 2 - ADMIN ONLY - CREATE 4 ACCOUNT</label>
 <div class="filebox">
-<p>📁 Account File Upload Koro</p>
-<p style="font-size:12px;opacity:.6">.txt / .json file e 4 ta UID thakbe</p>
+<p>📁 Admin File Upload</p>
+<p style="font-size:12px;opacity:.6">Sudhu Admin upload dite parbe</p>
 <input type="file" id="accFile" accept=".txt,.json">
 <p id="fileName" style="color:#22ff88;font-size:13px"></p>
 </div>
+</div>
 
 <label>Account Koyta?</label>
-<select id="accCount"><option>4 Account</option></select>
-
+<select><option>4 Account</option></select>
 <button onclick="start()">🚀 START PANEL</button>
+
+<!-- ADMIN LOGIN BUTTON -->
+<button class="adminBtn" onclick="adminLogin()">🔐 Admin Login</button>
+<p id="adminStatus" style="text-align:center;font-size:12px;opacity:.6">User Mode - Upload Locked</p>
 </div>
 
 <div class="box" id="dash" style="display:none">
@@ -44,50 +50,54 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <p>Online Bots: <span class="green">4 / 4</span></p>
 <p>Groups Created: <span class="green">15</span></p>
 <p>Match Started: <span class="green">13 / ∞</span></p>
-<p>Match Complete: <span class="pink">0</span></p>
-<p>Total Glory: <span class="green">0</span></p>
-<h3 class="cyan">SQUAD ACTIVITY</h3>
-<p>[SQUAD_1] On: 4/4 Grp: 4/4 Fail: 0/6</p>
-<p>Now: <span class="pink">Searching BR Match...</span></p>
 <h3 class="pink">BOTS LIVE STATUS</h3>
 <div id="accList"></div>
-<p style="opacity:.6">Last: [SEARCH] Searching BR Ranked | Live Sync: 3s</p>
 </div>
 
 <script>
 let uploadedAccounts = ["9427569457","9427569740","9427569683","9427569447"];
+let isAdmin = false;
+const ADMIN_PASS = "taimun123"; // <-- Tomar Admin Password
+
+function adminLogin(){
+  let p = prompt("Admin Password Dao:");
+  if(p === ADMIN_PASS){
+    isAdmin = true;
+    document.getElementById('adminArea').style.display='block';
+    document.getElementById('adminStatus').innerText = "✅ Admin Mode ON - Tumi ekhon File Upload dite parba";
+    document.getElementById('adminStatus').style.color = "#22ff88";
+    alert("Welcome Admin 👑");
+  } else {
+    alert("❌ Wrong Password! Tumi Admin na");
+  }
+}
 
 document.getElementById('accFile').addEventListener('change', function(e){
+  if(!isAdmin){ alert("Admin na, upload dite parba na"); return; }
   let file = e.target.files[0];
   if(!file) return;
   document.getElementById('fileName').innerText = "✅ Upload hoise: " + file.name;
   let reader = new FileReader();
   reader.onload = function(){
-    let text = reader.result;
-    // File theke number gula ber korbe
-    let nums = text.match(/\d{8,}/g);
+    let nums = reader.result.match(/\d{8,}/g);
     if(nums && nums.length >= 4){
       uploadedAccounts = nums.slice(0,4);
-      alert("✅ 4 ta Account paise:\n" + uploadedAccounts.join("\n"));
-    } else {
-      alert("File e 4 ta UID pai nai, default 4 ta use hobe");
+      localStorage.setItem("taimun_acc", JSON.stringify(uploadedAccounts));
+      alert("✅ Admin Upload Done:\n" + uploadedAccounts.join("\n"));
     }
   };
   reader.readAsText(file);
 });
 
 function start(){
-  let r=document.getElementById('region').value;
-  let g=document.getElementById('guild').value || '3108071212';
-  document.getElementById('showRegion').innerText=r;
-  document.getElementById('showGuild').innerText=g;
+  let saved = localStorage.getItem("taimun_acc");
+  if(saved) uploadedAccounts = JSON.parse(saved);
+  document.getElementById('showRegion').innerText = document.getElementById('region').value;
+  document.getElementById('showGuild').innerText = document.getElementById('guild').value || '3108071212';
   let html = "";
-  uploadedAccounts.forEach((uid, i)=>{
-    html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`;
-  });
+  uploadedAccounts.forEach((uid,i)=>{ html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`; });
   document.getElementById('accList').innerHTML = html;
   document.getElementById('dash').style.display='block';
-  alert('Panel ON! Region: '+r+' | 4 Account Ready!');
 }
 </script>
 </body>
