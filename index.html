@@ -1,98 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAIMUN FF GLORY 👑</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAIMUN FF GLORY - Login</title>
 <style>
-*{box-sizing:border-box}
-body{background:#000;color:#fff;font-family:monospace;padding:15px;display:flex;justify-content:center;align-items:center;min-height:90vh;margin:0;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 0%, #ff00ff22, transparent 50%), radial-gradient(circle at 50% 100%, #00ffff22, transparent 50%);pointer-events:none}
-h1{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:21px;margin:5px 0 18px;line-height:1;background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rainbowText 3s linear infinite;filter:drop-shadow(0 0 10px #ffea00)}
-h1 span{font-size:20px;-webkit-text-fill-color:initial}
-@keyframes rainbowText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-.box{border:3px solid #facc15;padding:22px;width:100%;max-width:400px;border-radius:16px;background:#0a0a0a;animation:borderRGB 3s linear infinite;box-shadow:0 0 25px #ff00ff55}
-@keyframes borderRGB{0%{border-color:#ff0000;box-shadow:0 0 25px #ff0000}25%{border-color:#ffea00;box-shadow:0 0 25px #ffea00}50%{border-color:#00ff00;box-shadow:0 0 25px #00ff00}75%{border-color:#00ffff;box-shadow:0 0 25px #00ffff}100%{border-color:#ff00ff;box-shadow:0 0 25px #ff00ff}}
-label{color:#22d3ee;font-size:15px}
-select,input{width:100%;padding:13px;background:#111;color:#fff;border:1px solid #444;border-radius:10px;margin:8px 0 14px;font-size:15px;outline:none}
-select:focus,input:focus{border-color:#00ffff;box-shadow:0 0 10px #00ffff}
-h3{color:#22d3ee;animation:blink 1.5s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
-button{background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);background-size:300% 100%;color:#000;padding:15px;width:100%;border:none;border-radius:12px;font-weight:bold;font-size:18px;margin-top:8px;cursor:pointer;animation:rainbowText 2s linear infinite, btnPulse 1.2s infinite}
-@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.getKeyBtn{background:#111 !important;color:#00ffff !important;border:1px solid #00ffff !important;animation:none !important}
-.verifyBtn{background:#00ff00 !important;animation:none !important}
-p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spacing:1px}
-.locked{opacity:.4;pointer-events:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0f;color:#fff;padding:20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.logo{text-align:center;margin-bottom:20px}
+.logo h1{font-size:32px;background:linear-gradient(135deg,#ff0055,#ffaa00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo p{color:#aaa;font-size:13px;margin-top:5px}
+.card{background:#1a1a24;padding:22px;border-radius:20px;border:1px solid #2a2a3a}
+.card h3{text-align:center;margin-bottom:15px;color:#ffaa00}
+input{width:100%;padding:14px;background:#0f0f16;border:1px solid #333;border-radius:12px;color:#fff;margin-bottom:12px;outline:none;text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-login{background:linear-gradient(135deg,#00ff88,#00ccff);color:#000}
+.btn-tele{background:#0088cc;color:#fff;margin-top:10px}
+.msg{text-align:center;margin-top:12px;font-size:13px;min-height:20px}
+.success{background:#00ff88;color:#000;padding:15px;border-radius:12px;text-align:center;font-weight:700}
+.maint{background:#ff0055;color:#fff;padding:20px;border-radius:15px;text-align:center}
+.maint h2{margin-bottom:10px}
+.maint p{font-size:13px;line-height:1.6;opacity:.95}
+.tele{text-align:center;margin-top:20px}
+.tele a{color:#00ccff;text-decoration:none;font-weight:700}
+.hidden{display:none}
+.panel{background:#0f0f16;padding:18px;border-radius:15px;margin-top:15px;text-align:center;border:1px solid #00ff88}
+.panel h2{color:#00ff88}
 </style>
 </head>
 <body>
-<div style="width:100%;max-width:400px">
-<h1><span>👑</span> TAIMUN FF GLORY <span>👑</span></h1>
-<div class="box">
-<h3>STEP 1 - SELECT REGION</h3>
-<select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
-<label>Guild ID</label>
-<input id="guild" placeholder="Ex: 3108071212">
-<label>Account</label>
-<select><option>4 Account</option></select>
 
-<div style="border:1px dashed #00ffff;padding:12px;border-radius:10px;margin-top:5px">
-<h3 style="text-align:center;margin:0">🔑 GET KEY - ADS COMPLETE KORO</h3>
-<button class="getKeyBtn" onclick="getKey()">📺 GET KEY (VP LINK)</button>
-<input id="userKey" placeholder="Key ekhane bosao... Ex: TAIMUN-2026">
-<button class="verifyBtn" onclick="verifyKey()">✅ VERIFY KEY</button>
-<p id="keyStatus" style="text-align:center;font-size:12px;color:#ffea00">Key chara START hobe na</p>
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="logo">
+    <h1>🔥 TAIMUN FF 🔥</h1>
+    <p>GLORY PANEL | PREMIUM ACCESS</p>
+  </div>
+
+  <div class="card">
+    <h3>🔑 ENTER YOUR KEY</h3>
+    <input id="keyInput" placeholder="TAIMUN-XXXX-XXXX-XXXX">
+    <button class="btn-login" onclick="checkKey()">🚀 LOGIN NOW</button>
+    <div id="msg" class="msg"></div>
+    <button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">📢 Buy Key | Join Telegram</button>
+  </div>
+
+  <div class="tele">
+    <p>Don't have a Key?</p>
+    <p style="margin-top:5px"><a href="https://t.me/Tw1xezz0">👉 https://t.me/Tw1xezz0</a></p>
+    <p style="color:#888;font-size:12px;margin-top:8px">For More Updates, Premium Keys & Support</p>
+  </div>
 </div>
 
-<div id="startArea" class="locked">
-<button onclick="goTelegram()">🚀 START PANEL</button>
+<!-- SUCCESS / INSIDE PANEL -->
+<div id="insideScreen" class="hidden">
+  <div class="logo">
+    <h1>✅ WELCOME!</h1>
+    <p>Login Successful</p>
+  </div>
+  <div class="panel">
+    <h2>🔥 TAIMUN FF GLORY 🔥</h2>
+    <p style="margin-top:10px">Your Key: <b id="showKey"></b></p>
+    <p style="color:#aaa;font-size:13px;margin-top:8px">Expiry: <span id="showExp"></span></p>
+    <p style="margin-top:15px;font-size:14px">Ekhane tomar Main Panel / Hack / File / Feature asbe.<br><br>Apatoto tumi Login System test korteso.</p>
+    <button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">📢 Join Telegram For Updates</button>
+    <button style="background:#333;color:#fff;margin-top:10px" onclick="logout()">Logout</button>
+  </div>
 </div>
-<p class="footer">TAIMUN FF GLORY • PREMIUM PANEL</p>
-</div>
-</div>
-<script>
-const VP_LINK = "https://vplink.in/iXrSh";
-const VALID_KEYS = ["TAIMUN-2026","TAIMUN-VIP-1234","TAIMUN-PRO-9999","TAIMUN-FF-0001"];
 
-function getKey(){
-  window.open(VP_LINK, "_blank");
-  alert("VP Link e Ads complete koro, tarpor abar ekhane fire asba! Key Auto Verify hoye jabe.");
-}
-function verifyKey(){
-  let k = document.getElementById('userKey').value.trim();
-  if(VALID_KEYS.includes(k)){
-    document.getElementById('keyStatus').innerText = "✅ Key Thik Ache! START Khule Geche";
-    document.getElementById('keyStatus').style.color = "#00ff00";
-    document.getElementById('startArea').classList.remove('locked');
-    localStorage.setItem("taimun_key", k);
-    alert("Welcome 👑 Key Accepted!");
-  } else { alert("❌ Wrong Key! Age VP Link theke Key niye aso"); }
-}
-window.onload = function(){
-  let urlKey = new URLSearchParams(window.location.search).get("key");
-  if(urlKey && VALID_KEYS.includes(urlKey)){
-    document.getElementById('userKey').value = urlKey;
-    document.getElementById('keyStatus').innerText = "✅ Ads Complete! Key Auto Verify Hoise";
-    document.getElementById('keyStatus').style.color = "#00ff00";
-    document.getElementById('startArea').classList.remove('locked');
-    localStorage.setItem("taimun_key", urlKey);
-    return;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNILQ33_eRPatEzO4o3yNZ35Tn9xi9XjA",
+  authDomain: "taimun-ff-glory.firebaseapp.com",
+  projectId: "taimun-ff-glory",
+  storageBucket: "taimun-ff-glory.firebasestorage.app",
+  messagingSenderId: "316424422227",
+  appId: "1:316424422227:web:174b5dd6f950467bff57a6",
+  measurementId: "G-DWDYJ7ZT10"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.checkKey = async () => {
+  const key = document.getElementById('keyInput').value.trim().toUpperCase();
+  const msg = document.getElementById('msg');
+  if(!key){ msg.innerHTML="❌ Please Enter Your Key"; msg.style.color="#ff0055"; return; }
+  msg.innerHTML="⏳ Checking Key..."; msg.style.color="#ffaa00";
+
+  // 1. MAINTENANCE CHECK FIRST
+  try{
+    const maint = await getDoc(doc(db,"settings","maintenance"));
+    if(maint.exists() && maint.data().enabled){
+      document.getElementById('loginScreen').innerHTML = `
+        <div class="maint">
+          <h2>🛠️ System Under Maintenance</h2>
+          <p>${maint.data().message}</p>
+          <p style="margin-top:10px">We are working to improve your experience.</p>
+          <p>Please stay connected for more updates.</p>
+          <br>
+          <a href="https://t.me/Tw1xezz0" style="background:#fff;color:#ff0055;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:800;display:inline-block">📢 Join Telegram - @Tw1xezz0</a>
+          <p style="margin-top:15px;font-size:12px">Thank you for your patience!</p>
+        </div>`;
+      return;
+    }
+  }catch(e){}
+
+  // 2. KEY CHECK
+  const q = query(collection(db,"keys"), where("key","==",key));
+  const snap = await getDocs(q);
+  if(snap.empty){
+    msg.innerHTML="❌ Invalid Key! Please Buy Correct Key From Telegram."; msg.style.color="#ff0055"; return;
   }
-  let saved = localStorage.getItem("taimun_key");
-  if(saved && VALID_KEYS.includes(saved)){
-    document.getElementById('userKey').value = saved;
-    document.getElementById('startArea').classList.remove('locked');
-    document.getElementById('keyStatus').innerText = "✅ Auto Login - Key Saved";
-    document.getElementById('keyStatus').style.color = "#00ff00";
+  let data = null;
+  snap.forEach(d=>{ data=d.data(); });
+  if(Date.now() > data.expireAt){
+    msg.innerHTML="❌ Key Expired! New Key Kinun - @Tw1xezz0"; msg.style.color="#ff0055"; return;
   }
+
+  // 3. SUCCESS
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('insideScreen').classList.remove('hidden');
+  document.getElementById('showKey').innerText = data.key;
+  document.getElementById('showExp').innerText = new Date(data.expireAt).toLocaleString();
+  localStorage.setItem("taimun_key", key);
 }
-function goTelegram(){
-  let region = document.getElementById('region').value;
-  let guild = document.getElementById('guild').value || '3108071212';
-  let msg = "Hi TAIMUN FF GLORY 👑\n\nRegion: " + region + "\nGuild ID: " + guild + "\n4 Account Ready - START PANEL";
-  window.location.href = "tg://resolve?domain=Taimunmalsofficial&text=" + encodeURIComponent(msg);
-  setTimeout(function(){ window.open("https://t.me/Taimunmalsofficial?text=" + encodeURIComponent(msg), "_blank"); }, 800);
+
+window.logout = () => {
+  localStorage.removeItem("taimun_key");
+  location.reload();
 }
+
+// Auto Login if already logged in
+const saved = localStorage.getItem("taimun_key");
+if(saved){ document.getElementById('keyInput').value = saved; }
 </script>
 </body>
 </html>
