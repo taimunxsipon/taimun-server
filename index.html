@@ -6,11 +6,12 @@
 <style>
 body{background:black;color:white;font-family:monospace;padding:15px}
 .box{border:2px solid #facc15;padding:15px;margin:10px 0}
-h1{color:#facc15;text-align:center}
+h1{color:#facc15;text-align:center;font-size:28px}
 label{color:#22d3ee}
-select,input{width:100%;padding:12px;background:#111;color:white;border:1px solid #facc15;border-radius:8px;margin:8px 0}
+select,input{width:100%;padding:12px;background:#111;color:white;border:1px solid #facc15;border-radius:8px;margin:8px 0;box-sizing:border-box}
 button{background:#facc15;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
 .yellow{color:#facc15}.green{color:#22ff88}.pink{color:#ff2d95}.cyan{color:#22d3ee}
+.filebox{border:1px dashed #facc15;padding:12px;text-align:center;margin:8px 0}
 </style>
 </head>
 <body>
@@ -19,12 +20,21 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <div class="box">
 <h3 class="cyan">STEP 1 - SELECT REGION</h3>
 <select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
+
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
-<label>Guide ID (2nd Step)</label>
-<input id="guide" placeholder="Guide ID dao">
+
+<label>STEP 2 - CREATE 4 ACCOUNT</label>
+<div class="filebox">
+<p>📁 Account File Upload Koro</p>
+<p style="font-size:12px;opacity:.6">.txt / .json file e 4 ta UID thakbe</p>
+<input type="file" id="accFile" accept=".txt,.json">
+<p id="fileName" style="color:#22ff88;font-size:13px"></p>
+</div>
+
 <label>Account Koyta?</label>
-<select id="accCount"><option>4 Account</option><option>2 Account</option><option>8 Account</option></select>
+<select id="accCount"><option>4 Account</option></select>
+
 <button onclick="start()">🚀 START PANEL</button>
 </div>
 
@@ -40,21 +50,44 @@ button{background:#facc15;color:black;padding:12px;width:100%;border:none;border
 <p>[SQUAD_1] On: 4/4 Grp: 4/4 Fail: 0/6</p>
 <p>Now: <span class="pink">Searching BR Match...</span></p>
 <h3 class="pink">BOTS LIVE STATUS</h3>
-<p>1. 9427569457 Lv2 <span class="pink">SEARCHING</span></p>
-<p>2. 9427569740 Lv2 <span class="pink">SEARCHING</span></p>
-<p>3. 9427569683 Lv2 <span class="pink">SEARCHING</span></p>
-<p>4. 9427569447 Lv2 <span class="pink">SEARCHING</span></p>
-<p style="opacity:.6">Last: [SEARCH] Searching BR Ranked mat | Live Sync: 3s</p>
+<div id="accList"></div>
+<p style="opacity:.6">Last: [SEARCH] Searching BR Ranked | Live Sync: 3s</p>
 </div>
 
 <script>
+let uploadedAccounts = ["9427569457","9427569740","9427569683","9427569447"];
+
+document.getElementById('accFile').addEventListener('change', function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  document.getElementById('fileName').innerText = "✅ Upload hoise: " + file.name;
+  let reader = new FileReader();
+  reader.onload = function(){
+    let text = reader.result;
+    // File theke number gula ber korbe
+    let nums = text.match(/\d{8,}/g);
+    if(nums && nums.length >= 4){
+      uploadedAccounts = nums.slice(0,4);
+      alert("✅ 4 ta Account paise:\n" + uploadedAccounts.join("\n"));
+    } else {
+      alert("File e 4 ta UID pai nai, default 4 ta use hobe");
+    }
+  };
+  reader.readAsText(file);
+});
+
 function start(){
   let r=document.getElementById('region').value;
   let g=document.getElementById('guild').value || '3108071212';
   document.getElementById('showRegion').innerText=r;
   document.getElementById('showGuild').innerText=g;
+  let html = "";
+  uploadedAccounts.forEach((uid, i)=>{
+    html += `<p>${i+1}. ${uid} Lv2 <span class="pink">SEARCHING</span></p>`;
+  });
+  document.getElementById('accList').innerHTML = html;
   document.getElementById('dash').style.display='block';
-  alert('Panel ON! Region: '+r+' | Guide ID Save hoise');
+  alert('Panel ON! Region: '+r+' | 4 Account Ready!');
 }
 </script>
 </body>
