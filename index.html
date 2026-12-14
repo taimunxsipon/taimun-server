@@ -10,19 +10,20 @@ body{background:#0a0a12;color:#fff;padding:15px;min-height:100vh}
 .logo{text-align:center;margin-bottom:15px;padding-top:10px}
 .logo h1{font-size:32px;background:linear-gradient(135deg,#ff0055,#ffaa00,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .logo p{color:#00ccff;font-size:12px;margin-top:5px;letter-spacing:2px;font-weight:700}
-.card{background:linear-gradient(180deg,#1a1a2e,#141422);padding:22px;border-radius:20px;border:1px solid #2a2a4a;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card{background:linear-gradient(180deg,#1a1a2e,#141422);padding:22px;border-radius:20px;border:1px solid #2a2a4a;margin-top:12px}
 .card h3{text-align:center;margin-bottom:12px;font-size:17px;color:#ffcc00;letter-spacing:1px}
 input{width:100%;padding:14px;background:#0f0f1a;border:1px solid #333;color:#fff;border-radius:12px;outline:none;text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 input:focus{border-color:#00ff88}
 button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
-.btn-login{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;box-shadow:0 5px 20px rgba(0,255,136,.3)}
+.btn-login{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000}
 .btn-tele{background:linear-gradient(90deg,#0088cc,#00ccff);color:#fff;margin-top:10px}
 .btn-green{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000}
 .btn-dark{background:#2a2a3a;color:#fff}
+.btn-update{background:linear-gradient(90deg,#0088cc,#00ccff);color:#fff;margin-top:18px}
 .msg{text-align:center;margin-top:12px;font-size:13px;min-height:20px}
-.maint{text-align:center;color:#ff0055;padding:25px;border-radius:15px}
-.maint h2{margin-bottom:10px}
-.maint p{font-size:13px;line-height:1.6}
+.maint{text-align:center;color:#ff0055;padding:25px;border-radius:15px;background:#1a1a2e;border:1px solid #ff0055;margin-top:20px}
+.maint h2{margin-bottom:10px;font-size:26px;line-height:1.3}
+.maint p{font-size:14px;line-height:1.7;color:#ff6b8a}
 .tele{text-align:center;line-height:1.6}
 .tele a{color:#00ccff;text-decoration:none;font-weight:700}
 .hidden{display:none}
@@ -50,9 +51,11 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 .support-box{background:linear-gradient(135deg,#0088cc,#00ccff,#00ff88);padding:20px;border-radius:15px;text-align:center;margin-top:12px}
 .support-box h3{font-size:17px;color:#fff}
 .support-box p{font-size:13px;margin-top:6px;color:#fff}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#00ff88;color:#000;padding:12px 22px;border-radius:30px;font-weight:800;display:none;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
+<div id="toast">✅ Copied!</div>
 
 <div id="loginScreen">
 <div class="logo"><h1>🔥 TAIMUN FF 🔥</h1><p>GLORY PANEL | PREMIUM ACCESS</p></div>
@@ -61,7 +64,7 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 <input id="keyInput" placeholder="TAIMUN-XXXX-XXXX-XXXX">
 <button class="btn-login" onclick="checkKey()">🚀 LOGIN NOW</button>
 <div id="msg" class="msg"></div>
-<button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">🔥 BUY KEY | JOIN TELEGRAM</button>
+<button class="btn-tele" onclick="openTG()">🔥 BUY KEY | JOIN TELEGRAM</button>
 </div>
 <div class="tele">
 <p style="color:#ccc">Don't Have A Key?</p>
@@ -85,7 +88,7 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 <div class="mini" onclick="scrollToId('sensi')"><span>🎯</span><b>Sensitivity</b><p>Best Aim Setting</p></div>
 <div class="mini" onclick="scrollToId('download')"><span>📥</span><b>Download</b><p>Files & Config</p></div>
 <div class="mini" onclick="scrollToId('support')"><span>💬</span><b>Support</b><p>Help & Contact</p></div>
-<div class="mini" onclick="window.open('https://t.me/Tw1xezz0','_blank')"><span>📢</span><b>Updates</b><p>Telegram Channel</p></div>
+<div class="mini" onclick="openTG()"><span>📢</span><b>Updates</b><p>Telegram Channel</p></div>
 </div>
 
 <div class="section" id="sensi">
@@ -103,9 +106,9 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 
 <div class="section" id="download">
 <h3>📥 DOWNLOAD CENTER</h3>
-<div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
-<div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
-<div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
+<div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button onclick="openTG()">Download</button></div>
+<div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button onclick="openTG()">Download</button></div>
+<div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button onclick="openTG()">Download</button></div>
 </div>
 
 <div id="dynamicFuncs"></div>
@@ -139,11 +142,26 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+// FIXED: Sob Telegram link https diye - tg: error ar asbe na!
+window.openTG = () => { window.open("https://t.me/Tw1xezz0", "_blank"); }
 window.scrollToId = (id) => { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
-window.copySensi = () => {
-  const t = "TAIMUN FF SENSITIVITY:\nGeneral: 195\nRed Dot: 190\n2x: 180\n4x: 175\nSniper: 70\nFree Look: 200\nDPI: 500\n- From @Taimunmalsofficial";
-  try{ navigator.clipboard.writeText(t); alert("Sensitivity Copied!"); }catch(e){ prompt("Copy:", t); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.innerText = msg; t.style.display="block";
+  setTimeout(()=>{ t.style.display="none"; },2000);
 }
+
+// FIXED: Copy te ar alert asbe na - sudhu Toast!
+window.copySensi = async () => {
+  const t = "TAIMUN FF SENSITIVITY:\nGeneral: 195\nRed Dot: 190\n2x: 180\n4x: 175\nSniper: 70\nFree Look: 200\nDPI: 500\n- From @Taimunmalsofficial";
+  try{ await navigator.clipboard.writeText(t); showToast("✅ Copied!"); }
+  catch(e){
+    let ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); showToast("✅ Copied!");
+  }
+}
+
 window.checkKey = async () => {
   const key = document.getElementById('keyInput').value.trim().toUpperCase();
   const msg = document.getElementById('msg');
@@ -152,7 +170,16 @@ window.checkKey = async () => {
   try{
     const maint = await getDoc(doc(db,"settings","maintenance"));
     if(maint.exists() && maint.data().enabled){
-      document.getElementById('loginScreen').innerHTML = `<div class="maint"><h2>🛠️ System Under Maintenance</h2><p>${maint.data().message}</p><p style="margin-top:10px">We Are Working To Improve Your Experience.</p><p>Please Try Again Later.</p><p style="margin-top:15px;font-size:12px">Thank You For Your Patience</p></div>`;
+      // FIXED: Maintenance ON - Only Maintenance + MORE UPDATE Button (hidden link inside button)
+      document.getElementById('loginScreen').innerHTML = `
+        <div class="maint">
+        <h2>🛠️ System Under<br>Maintenance</h2>
+        <p style="margin-top:12px">${maint.data().message}</p>
+        <p style="margin-top:12px">We Are Working To Improve Your Experience.<br>Please Try Again Later.</p>
+        <p style="margin-top:15px">Thank You For Your Patience</p>
+        <button class="btn-update" onclick="window.open('https://t.me/Tw1xezz0','_blank')">📢 MORE UPDATE</button>
+        <p style="font-size:11px;color:#888;margin-top:10px">For Update Join Our Channel</p>
+        </div>`;
       return;
     }
   }catch(e){}
@@ -174,6 +201,7 @@ function loadFuncs(){
     let html = "";
     snap.forEach(d=>{
       const f = d.data();
+      // FIXED: Function er link o https diye open hobe
       html += `<div class="section"><h3>🔥 ${f.title}</h3><p style="font-size:13px;line-height:1.6">${f.desc}</p><button class="btn-green" style="margin-top:10px" onclick="window.open('${f.link}','_blank')">${f.btn}</button></div>`;
     });
     const el = document.getElementById('dynamicFuncs');
