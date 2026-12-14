@@ -7,22 +7,9 @@
 *{box-sizing:border-box}
 body{background:#000;color:#fff;font-family:monospace;padding:15px;display:flex;justify-content:center;align-items:center;min-height:90vh;margin:0;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 0%, #ff00ff22, transparent 50%), radial-gradient(circle at 50% 100%, #00ffff22, transparent 50%);pointer-events:none}
-
-/* TITLE - 1 LINE FIX */
-h1{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  white-space:nowrap; /* 1 line e atke thakbe, vangbe na */
-  font-size:21px; /* Age 30px chilo, ekhon 21px - choto */
-  margin:5px 0 18px;line-height:1;
-  background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);
-  background-size:300% 100%;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:rainbowText 3s linear infinite;
-  filter:drop-shadow(0 0 10px #ffea00);
-}
+h1{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:21px;margin:5px 0 18px;line-height:1;background:linear-gradient(90deg,#ff0000,#ffea00,#00ff00,#00ffff,#ff00ff,#ff0000);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rainbowText 3s linear infinite;filter:drop-shadow(0 0 10px #ffea00)}
 h1 span{font-size:20px;-webkit-text-fill-color:initial}
 @keyframes rainbowText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-
 .box{border:3px solid #facc15;padding:22px;width:100%;max-width:400px;border-radius:16px;background:#0a0a0a;animation:borderRGB 3s linear infinite;box-shadow:0 0 25px #ff00ff55}
 @keyframes borderRGB{
   0%{border-color:#ff0000;box-shadow:0 0 25px #ff0000}
@@ -49,7 +36,7 @@ p.footer{text-align:center;font-size:11px;opacity:.5;margin-top:12px;letter-spac
 <select id="region"><option value="BD">🇧🇩 Bangladesh (BD)</option><option value="IND">🇮🇳 India (IND)</option></select>
 <label>Guild ID</label>
 <input id="guild" placeholder="Ex: 3108071212">
-<label>Account Koyta?</label>
+<label>Account</label>
 <select><option>4 Account</option></select>
 <button onclick="goTelegram()">🚀 START PANEL</button>
 <p class="footer">TAIMUN FF GLORY • PREMIUM PANEL</p>
