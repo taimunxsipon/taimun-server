@@ -3,135 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAIMUN FF GLORY</title>
+<title>TAIMUN FF GLORY - Login</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0d0d0d;color:#fff;padding:15px;padding-bottom:30px}
-#loginScreen{max-width:400px;margin:60px auto 0;text-align:center}
-.login-logo{font-size:38px;font-weight:900;color:#00ff88}
-.login-logo span{color:#ffcc00}
-.login-box{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:22px;margin-top:20px}
-.login-box h3{font-size:18px;margin-bottom:8px}
-.login-box p{font-size:13px;color:#999;margin-bottom:15px}
-.login-box input{width:100%;padding:14px;border:1px solid #333;background:#0d0d0d;color:#fff;border-radius:12px;outline:none;font-size:14px;text-align:center;text-transform:uppercase}
-.login-btn{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;border:none;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:12px}
-.getkey-btn{background:#ffcc00;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;font-size:15px;margin-top:10px}
-#loginMsg{font-size:13px;margin-top:10px}
-#panel{display:none}
-.key-box{border:1px solid #00ff88;border-radius:15px;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.key-box b{color:#00ff88;font-size:16px}
-.key-box p{font-size:12px;color:#ccc;margin-top:4px}
-.expiry{text-align:right;font-size:12px;color:#aaa}
-.expiry b{color:#ffcc00;font-size:14px;display:block}
-.notice{background:linear-gradient(135deg,#ff2d55,#ff7a00);border-radius:15px;padding:16px;margin:15px 0}
-.notice h2{font-size:18px;margin-bottom:8px}
-.notice p{font-size:14px;line-height:24px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
-.box{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:15px;padding:18px 10px;text-align:center}
-.box .icon{font-size:32px}
-.box b{font-size:16px;display:block;margin:8px 0 3px}
-.box p{font-size:12px;color:#999}
-.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:16px;margin-bottom:15px}
-.card h3{color:#ffaa00;font-size:16px;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:15px}
-.row span:last-child{color:#00ff88;font-weight:700}
-.copy-btn{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;border:none;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px}
-.dl-item{background:#0d0d0d;border-radius:12px;padding:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.dl-item b{font-size:15px}
-.dl-item p{font-size:12px;color:#999}
-.dl-btn{background:#00e676;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:900}
-.support{background:linear-gradient(180deg,#00ccff,#0099ff);border-radius:18px;padding:18px;text-align:center}
-.support h3{font-size:19px}
-.support p{font-size:14px;margin:8px 0 5px;line-height:20px}
-.footer{text-align:center;margin:18px 0}
-.footer p{margin:5px 0}
-.footer a{color:#00ccff;text-decoration:none;font-weight:900}
-.logout{background:#2a2a2a;color:#fff;border:none;width:100%;padding:15px;border-radius:15px;font-size:16px;font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a12;color:#fff;padding:15px;min-height:100vh}
+.logo{text-align:center;margin-bottom:15px;padding-top:10px}
+.logo h1{font-size:32px;background:linear-gradient(135deg,#ff0055,#ffaa00,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo p{color:#00ccff;font-size:12px;margin-top:5px;letter-spacing:2px;font-weight:700}
+.card{background:linear-gradient(180deg,#1a1a2e,#141422);padding:22px;border-radius:20px;border:1px solid #2a2a4a;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card h3{text-align:center;margin-bottom:12px;font-size:17px;color:#ffcc00;letter-spacing:1px}
+input{width:100%;padding:14px;background:#0f0f1a;border:1px solid #333;color:#fff;border-radius:12px;outline:none;text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+input:focus{border-color:#00ff88}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-login{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;box-shadow:0 5px 20px rgba(0,255,136,.3)}
+.btn-tele{background:linear-gradient(90deg,#0088cc,#00ccff);color:#fff;margin-top:10px}
+.btn-green{background:linear-gradient(90deg,#00ff88,#00ccff);color:#000}
+.btn-dark{background:#2a2a3a;color:#fff}
+.msg{text-align:center;margin-top:12px;font-size:13px;min-height:20px}
+.maint{text-align:center;color:#ff0055;padding:25px;border-radius:15px}
+.maint h2{margin-bottom:10px}
+.maint p{font-size:13px;line-height:1.6}
+.tele{text-align:center;line-height:1.6}
+.tele a{color:#00ccff;text-decoration:none;font-weight:700}
+.hidden{display:none}
+.top-bar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#1a1a2e,#0f2a1a);padding:14px 15px;border-radius:15px;border:1px solid #00ff88}
+.top-bar b{color:#00ff88;font-size:14px}
+.top-bar span{font-size:11px;color:#aaa}
+.notice{background:linear-gradient(135deg,#ff0055,#ff6600,#ffaa00);padding:16px;border-radius:15px;margin-top:12px}
+.notice h3{font-size:16px;color:#fff}
+.notice p{font-size:14px;line-height:1.7;margin-top:6px;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:linear-gradient(180deg,#1a1a2e,#141422);border:1px solid #2a2a4a;padding:18px;border-radius:15px;text-align:center;cursor:pointer}
+.mini span{font-size:30px}
+.mini b{display:block;margin-top:8px;font-size:14px;color:#fff}
+.mini p{font-size:11px;color:#00ccff;margin-top:3px}
+.section{background:linear-gradient(180deg,#1a1a2e,#141422);padding:16px;border-radius:15px;margin-top:12px;border:1px solid #2a2a4a}
+.section h3{color:#ffaa00;font-size:15px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;font-size:14px}
+.row:last-child{border:none}
+.row span{color:#ddd}
+.row b{color:#00ff88}
+.dl-item{background:#0f0f1a;padding:13px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #222}
+.dl-item b{font-size:14px;color:#fff}
+.dl-item p{font-size:11px;color:#00ccff}
+.dl-item button{width:auto;padding:9px 16px;font-size:12px;background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;border-radius:20px}
+.support-box{background:linear-gradient(135deg,#0088cc,#00ccff,#00ff88);padding:20px;border-radius:15px;text-align:center;margin-top:12px}
+.support-box h3{font-size:17px;color:#fff}
+.support-box p{font-size:13px;margin-top:6px;color:#fff}
 </style>
 </head>
 <body>
 
 <div id="loginScreen">
-<div class="login-logo">TAIMUN <span>FF GLORY</span></div>
-<p style="color:#999;margin-top:8px">🔥 Best Sensitivity & Config Panel 🔥</p>
-<div class="login-box">
-<h3>🔑 LOGIN WITH KEY</h3>
-<p>Key chara Panel khulbe na!</p>
-<input id="keyInput" placeholder="Key bosao... TAIMUN-XXXX">
-<button class="login-btn" onclick="login()">🚀 LOGIN</button>
-<button class="getkey-btn" onclick="getKey()">🔑 GET KEY - FREE</button>
-<p id="loginMsg"></p>
+<div class="logo"><h1>🔥 TAIMUN FF 🔥</h1><p>GLORY PANEL | PREMIUM ACCESS</p></div>
+<div class="card">
+<h3>ENTER YOUR KEY</h3>
+<input id="keyInput" placeholder="TAIMUN-XXXX-XXXX-XXXX">
+<button class="btn-login" onclick="checkKey()">🚀 LOGIN NOW</button>
+<div id="msg" class="msg"></div>
+<button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">🔥 BUY KEY | JOIN TELEGRAM</button>
+</div>
+<div class="tele">
+<p style="color:#ccc">Don't Have A Key?</p>
+<p style="margin-top:5px"><a href="https://t.me/Tw1xezz0">👉 https://t.me/Tw1xezz0</a></p>
+<p style="color:#888;font-size:12px;margin-top:8px">Support: <a href="https://t.me/Taimunmalsofficial">@Taimunmalsofficial</a></p>
 </div>
 </div>
 
-<div id="panel">
-<div class="key-box">
-<div><b>🔥 TAIMUN FF GLORY</b><p id="showKey">Key: ...</p></div>
-<div class="expiry">Expiry<b>4/30/2054, 9:29:43 PM</b></div>
+<div id="insideScreen" class="hidden">
+<div class="top-bar">
+<div><b>🔥 TAIMUN FF GLORY</b><br><span>Key: <span id="showKey"></span></span></div>
+<div style="text-align:right"><span>Expiry</span><br><b id="showExp" style="color:#ffaa00"></b></div>
 </div>
-<div class="notice"><h2>📣 LATEST UPDATE & NOTICE</h2><p>🔥 <b>Welcome to TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p></div>
+
+<div class="notice">
+<h3>📣 LATEST UPDATE & NOTICE</h3>
+<p>🔥 <b>Welcome To TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p>
+</div>
+
 <div class="grid">
-<div class="box" onclick="scrollToId('sensi')"><div class="icon">🎯</div><b>Sensitivity</b><p>Best Aim Setting</p></div>
-<div class="box" onclick="scrollToId('download')"><div class="icon">📥</div><b>Download</b><p>Files & Config</p></div>
-<div class="box" onclick="scrollToId('support')"><div class="icon">💬</div><b>Support</b><p>Help & Contact</p></div>
-<a href="https://t.me/Tw1xezz0" style="text-decoration:none;color:#fff"><div class="box"><div class="icon">📢</div><b>Updates</b><p>Telegram Channel</p></div></a>
-</div>
-<div class="card" id="sensi">
-<h3>🎯 BEST SENSITIVITY SETTINGS</h3>
-<div class="row"><span>General</span><span>190 - 200</span></div>
-<div class="row"><span>Red Dot</span><span>180 - 195</span></div>
-<div class="row"><span>2x Scope</span><span>175 - 185</span></div>
-<div class="row"><span>4x Scope</span><span>170 - 180</span></div>
-<div class="row"><span>Sniper Scope</span><span>60 - 80</span></div>
-<div class="row"><span>Free Look</span><span>200</span></div>
-<div class="row"><span>Gyroscope</span><span>ON - 200</span></div>
-<div class="row" style="border:none"><span>DPI</span><span>480 - 600</span></div>
-<button class="copy-btn" onclick="copySensi()">📋 Copy Sensitivity</button>
-</div>
-<div class="card" id="download">
-<h3>📥 DOWNLOAD CENTER</h3>
-<div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
-<div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
-<div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button class="dl-btn" onclick="dl()">Download</button></div>
-</div>
-<div class="support" id="support"><h3>💬 NEED HELP? SUPPORT</h3><p>Key Problem? Login Problem? Jekono Somossa?<br><b>Direct Message Korun 👇</b></p><p style="color:#e0f7ff">Reply Time: 10 AM - 11 PM</p></div>
-<div class="footer"><p>Developed By <b>TAIMUN FF</b></p><p><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p><p><a href="https://t.me/Taimunmalsofficial">Support: @Taimunmalsofficial</a></p></div>
-<button class="logout" onclick="logout()">Logout</button>
+<div class="mini" onclick="scrollToId('sensi')"><span>🎯</span><b>Sensitivity</b><p>Best Aim Setting</p></div>
+<div class="mini" onclick="scrollToId('download')"><span>📥</span><b>Download</b><p>Files & Config</p></div>
+<div class="mini" onclick="scrollToId('support')"><span>💬</span><b>Support</b><p>Help & Contact</p></div>
+<div class="mini" onclick="window.open('https://t.me/Tw1xezz0','_blank')"><span>📢</span><b>Updates</b><p>Telegram Channel</p></div>
 </div>
 
-<script>
-const VP_LINK = "https://t.me/Taimunmalsofficial";
-let saved = localStorage.getItem('taimun_login');
-if(saved && saved.startsWith("TAIMUN-")) showPanel(saved);
-let urlKey = new URLSearchParams(window.location.search).get('key');
-if(urlKey && urlKey.startsWith("TAIMUN-")){
-  localStorage.setItem('taimun_login', urlKey.trim().toUpperCase());
-  showPanel(urlKey.trim().toUpperCase());
+<div class="section" id="sensi">
+<h3>🎯 BEST SENSITIVITY SETTINGS</h3>
+<div class="row"><span>General</span><b>190 - 200</b></div>
+<div class="row"><span>Red Dot</span><b>180 - 195</b></div>
+<div class="row"><span>2x Scope</span><b>175 - 185</b></div>
+<div class="row"><span>4x Scope</span><b>170 - 180</b></div>
+<div class="row"><span>Sniper Scope</span><b>60 - 80</b></div>
+<div class="row"><span>Free Look</span><b>200</b></div>
+<div class="row"><span>Gyroscope</span><b>ON - 200</b></div>
+<div class="row"><span>DPI</span><b>480 - 600</b></div>
+<button class="btn-green" style="margin-top:12px" onclick="copySensi()">📋 COPY SENSITIVITY</button>
+</div>
+
+<div class="section" id="download">
+<h3>📥 DOWNLOAD CENTER</h3>
+<div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
+<div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
+<div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
+</div>
+
+<div id="dynamicFuncs"></div>
+
+<div class="support-box" id="support">
+<h3>💬 NEED HELP? SUPPORT</h3>
+<p>Key Problem? Login Problem? Any Issue?</p>
+<p style="font-weight:800">Direct Message Us 👇</p>
+<p style="font-size:11px;margin-top:10px">Reply Time: 10 AM - 11 PM</p>
+</div>
+
+<div class="tele">
+<p>Developed By <b style="color:#00ff88">TAIMUN FF</b></p>
+<p style="margin-top:5px"><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p>
+<p style="margin-top:4px"><a href="https://t.me/Taimunmalsofficial">Support: @Taimunmalsofficial</a></p>
+</div>
+<button class="btn-dark" style="margin-top:15px;margin-bottom:20px" onclick="logout()">Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc, onSnapshot, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBNILQ33_eRPatEzO4o3yNZ35TnX9jX9jA",
+  authDomain: "taimun-ff-glory.firebaseapp.com",
+  projectId: "taimun-ff-glory",
+  storageBucket: "taimun-ff-glory.firebasestorage.app",
+  messagingSenderId: "316442422227",
+  appId: "1:316442422227:web:47b45dd6f950467bff57a6a",
+  measurementId: "G-DWDYJ3ZT10"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.scrollToId = (id) => { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+window.copySensi = () => {
+  const t = "TAIMUN FF SENSITIVITY:\nGeneral: 195\nRed Dot: 190\n2x: 180\n4x: 175\nSniper: 70\nFree Look: 200\nDPI: 500\n- From @Taimunmalsofficial";
+  try{ navigator.clipboard.writeText(t); alert("Sensitivity Copied!"); }catch(e){ prompt("Copy:", t); }
 }
-function login(){
-  let k = document.getElementById('keyInput').value.trim().toUpperCase();
-  let msg = document.getElementById('loginMsg');
-  if(k.startsWith("TAIMUN-") && k.length >= 12){
-    localStorage.setItem('taimun_login', k);
-    showPanel(k);
-  } else {
-    msg.style.color = "#ff4444";
-    msg.innerText = "❌ Vul Key! Admin theke sothik Key nao!";
-  }
+window.checkKey = async () => {
+  const key = document.getElementById('keyInput').value.trim().toUpperCase();
+  const msg = document.getElementById('msg');
+  if(!key){ msg.innerHTML="❌ Please Enter Your Key"; msg.style.color="#ff0055"; return; }
+  msg.innerHTML="⏳ Checking Key..."; msg.style.color="#ffaa00";
+  try{
+    const maint = await getDoc(doc(db,"settings","maintenance"));
+    if(maint.exists() && maint.data().enabled){
+      document.getElementById('loginScreen').innerHTML = `<div class="maint"><h2>🛠️ System Under Maintenance</h2><p>${maint.data().message}</p><p style="margin-top:10px">We Are Working To Improve Your Experience.</p><p>Please Try Again Later.</p><p style="margin-top:15px;font-size:12px">Thank You For Your Patience</p></div>`;
+      return;
+    }
+  }catch(e){}
+  const q = query(collection(db,"keys"), where("key","==",key));
+  const snap = await getDocs(q);
+  if(snap.empty){ msg.innerHTML="❌ Invalid Key! Buy From @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
+  let data = null; snap.forEach(d=>{ data=d.data(); });
+  if(Date.now() > data.expireAt){ msg.innerHTML="❌ Key Expired! Buy New Key - @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('insideScreen').classList.remove('hidden');
+  document.getElementById('showKey').innerText = data.key;
+  document.getElementById('showExp').innerText = new Date(data.expireAt).toLocaleString();
+  localStorage.setItem('taimun_key', key);
+  loadFuncs();
 }
-function showPanel(key){
-  document.getElementById('loginScreen').style.display='none';
-  document.getElementById('panel').style.display='block';
-  if(key) document.getElementById('showKey').innerText = "Key: " + key;
+window.logout = () => { localStorage.removeItem('taimun_key'); location.reload(); }
+function loadFuncs(){
+  onSnapshot(query(collection(db,"functions"), orderBy("createdAt","desc")), (snap)=>{
+    let html = "";
+    snap.forEach(d=>{
+      const f = d.data();
+      html += `<div class="section"><h3>🔥 ${f.title}</h3><p style="font-size:13px;line-height:1.6">${f.desc}</p><button class="btn-green" style="margin-top:10px" onclick="window.open('${f.link}','_blank')">${f.btn}</button></div>`;
+    });
+    const el = document.getElementById('dynamicFuncs');
+    if(el) el.innerHTML = html;
+  });
 }
-function logout(){ localStorage.removeItem('taimun_login'); location.reload(); }
-function getKey(){ window.open(VP_LINK,'_blank'); }
-function copySensi(){
-  let t = "General: 190-200\nRed Dot: 180-195\n2x Scope: 175-185\n4x Scope: 170-180\nSniper: 60-80\nFree Look: 200\nGyro: ON-200\nDPI: 480-600";
-  navigator.clipboard.writeText(t); alert("✅ Sensitivity Copy Hoise!");
-}
-function dl(){ window.open("https://t.me/TAIMUN_FILE_BOT?start=","_blank"); }
-function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+loadFuncs();
+const saved = localStorage.getItem('taimun_key');
+if(saved){ document.getElementById('keyInput').value = saved; }
 </script>
 </body>
 </html>
