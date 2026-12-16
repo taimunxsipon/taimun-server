@@ -6,19 +6,16 @@
 <title>TAIMUN FF GLORY - Login</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0a0a12;color:#fff;padding:15px;min-height:100vh;transition:background 1s}
-/* AUTO COLOR - Logo */
-.logo{text-align:center;margin-bottom:15px;padding-top:10px}
+body{background:#0a0a12;color:#fff;padding:15px;min-height:100vh}
+.logo{text-align:center;padding-top:10px}
 .logo h1{font-size:32px;animation:rainbow 4s linear infinite;background:linear-gradient(90deg,#ff0055,#ffaa00,#00ff88,#00ccff,#ff0055);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 @keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-.logo p{color:#00ccff;font-size:12px;margin-top:5px;letter-spacing:2px;font-weight:700;animation:colorChange 3s infinite}
+.logo p{font-size:12px;letter-spacing:2px;font-weight:700;animation:colorChange 3s infinite}
 @keyframes colorChange{0%{color:#00ccff}25%{color:#00ff88}50%{color:#ffaa00}75%{color:#ff0055}100%{color:#00ccff}}
 .card{background:linear-gradient(180deg,#1a1a2e,#141422);padding:22px;border-radius:20px;border:1px solid #2a2a4a;margin-top:12px}
-.card h3{text-align:center;margin-bottom:12px;font-size:17px;letter-spacing:1px;animation:colorChange 3s infinite}
+.card h3{text-align:center;margin-bottom:12px;font-size:17px;animation:colorChange 3s infinite}
 input{width:100%;padding:14px;background:#0f0f1a;border:1px solid #333;color:#fff;border-radius:12px;outline:none;text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-input:focus{border-color:#00ff88}
 button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
-/* AUTO COLOR BUTTONS */
 .btn-login{background:linear-gradient(90deg,#00ff88,#00ccff,#ffaa00,#ff0055,#00ff88);background-size:300% 100%;color:#000;animation:rainbow 3s linear infinite}
 .btn-tele{background:linear-gradient(90deg,#0088cc,#00ccff,#00ff88,#0088cc);background-size:300% 100%;color:#fff;margin-top:10px;animation:rainbow 4s linear infinite}
 .btn-green{background:linear-gradient(90deg,#00ff88,#00ccff,#ffaa00,#00ff88);background-size:300% 100%;color:#000;animation:rainbow 3s linear infinite}
@@ -26,18 +23,19 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 .btn-update{background:linear-gradient(90deg,#0088cc,#ff0055,#ffaa00,#0088cc);background-size:300% 100%;color:#fff;margin-top:18px;animation:rainbow 3s linear infinite}
 .msg{text-align:center;margin-top:12px;font-size:13px;min-height:20px}
 .maint{text-align:center;padding:25px;border-radius:15px;background:#1a1a2e;border:1px solid #ff0055;margin-top:20px}
-.maint h2{margin-bottom:10px;font-size:26px;line-height:1.3;animation:colorChange 2s infinite}
+.maint h2{font-size:26px;line-height:1.3;animation:colorChange 2s infinite}
 .maint p{font-size:14px;line-height:1.7;color:#ff6b8a}
 .tele{text-align:center;line-height:1.6}
 .tele a{color:#00ccff;text-decoration:none;font-weight:700}
 .hidden{display:none}
 .top-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;border-radius:15px;border:1px solid #00ff88;background:linear-gradient(90deg,#1a1a2e,#0f2a1a,#1a1a2e);background-size:200% 100%;animation:rainbow 5s linear infinite}
-.top-bar b{color:#00ff88;font-size:14px}
-.top-bar span{font-size:11px;color:#aaa}
-/* AUTO COLOR NOTICE */
+.announce{background:#ffaa00;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;margin-top:12px;animation:colorChange 2s infinite}
 .notice{background:linear-gradient(135deg,#ff0055,#ff6600,#ffaa00,#00ff88,#00ccff,#ff0055);background-size:400% 400%;padding:16px;border-radius:15px;margin-top:12px;animation:rainbow 6s linear infinite}
 .notice h3{font-size:16px;color:#fff}
 .notice p{font-size:14px;line-height:1.7;margin-top:6px;color:#fff}
+.count-box{background:#1a1a2e;border:1px solid #ffaa00;padding:14px;border-radius:15px;text-align:center;margin-top:12px}
+.count-box h3{color:#ffaa00;font-size:14px}
+.count-box b{font-size:28px;animation:colorChange 2s infinite}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mini{background:linear-gradient(180deg,#1a1a2e,#141422);border:1px solid #2a2a4a;padding:18px;border-radius:15px;text-align:center;cursor:pointer}
 .mini span{font-size:30px}
@@ -46,71 +44,60 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;cu
 .section{background:linear-gradient(180deg,#1a1a2e,#141422);padding:16px;border-radius:15px;margin-top:12px;border:1px solid #2a2a4a}
 .section h3{font-size:15px;margin-bottom:10px;animation:colorChange 3s infinite}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;font-size:14px}
-.row:last-child{border:none}
 .row span{color:#ddd}
 .row b{color:#00ff88}
 .dl-item{background:#0f0f1a;padding:13px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #222}
-.dl-item b{font-size:14px;color:#fff}
+.dl-item b{font-size:14px}
 .dl-item p{font-size:11px;color:#00ccff}
 .dl-item button{width:auto;padding:9px 16px;font-size:12px;background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;border-radius:20px}
 .support-box{background:linear-gradient(135deg,#0088cc,#00ccff,#00ff88,#ffaa00,#0088cc);background-size:400% 400%;padding:20px;border-radius:15px;text-align:center;margin-top:12px;animation:rainbow 5s linear infinite}
-.support-box h3{font-size:17px;color:#fff}
-.support-box p{font-size:13px;margin-top:6px;color:#fff}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#00ff88;color:#000;padding:12px 22px;border-radius:30px;font-weight:800;display:none;z-index:9999}
-#colorBar{text-align:center;font-size:11px;color:#888;margin-top:10px}
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:10000;padding:20px}
+.popup-box{background:#1a1a2e;padding:25px;border-radius:20px;text-align:center;border:2px solid #ffaa00;max-width:350px;width:100%}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.stat{background:#1a1a2e;border:1px solid #2a2a4a;padding:12px;border-radius:12px;text-align:center}
+.stat b{font-size:20px;display:block;animation:colorChange 3s infinite}
+.stat span{font-size:11px;color:#aaa}
+.reward-box{background:linear-gradient(135deg,#ffaa00,#ff0055);padding:18px;border-radius:15px;text-align:center;margin-top:12px}
 </style>
 </head>
 <body>
 <div id="toast">✅ Copied!</div>
+<div id="popup"><div class="popup-box"><h2 id="popupTitle">🎁 Special Offer!</h2><p id="popupMsg" style="margin:12px 0;line-height:1.6">Welcome To TAIMUN FF!</p><button class="btn-green" onclick="closePopup()">OK Got It ✅</button></div></div>
+
 <div id="loginScreen">
 <div class="logo"><h1>🔥 TAIMUN FF 🔥</h1><p>GLORY PANEL | PREMIUM ACCESS</p></div>
-<div class="card">
-<h3>ENTER YOUR KEY</h3>
-<input id="keyInput" placeholder="TAIMUN-XXXX-XXXX-XXXX">
-<button class="btn-login" onclick="checkKey()">🚀 LOGIN NOW</button>
-<div id="msg" class="msg"></div>
-<button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">🔥 BUY KEY | JOIN TELEGRAM</button>
+<div id="announceLogin"></div>
+<div class="card"><h3>ENTER YOUR KEY</h3><input id="keyInput" placeholder="TAIMUN-XXXX-XXXX-XXXX"><button class="btn-login" onclick="checkKey()">🚀 LOGIN NOW</button><div id="msg" class="msg"></div><button class="btn-tele" onclick="window.open('https://t.me/Tw1xezz0','_blank')">🔥 BUY KEY | JOIN TELEGRAM</button></div>
+<div class="tele"><p style="color:#ccc">Don't Have A Key?</p><p><a href="https://t.me/Tw1xezz0">👉 https://t.me/Tw1xezz0</a></p><p style="color:#888;font-size:12px;margin-top:8px">Support: <a href="https://t.me/Taimunmalsofficial">@Taimunmalsofficial</a></p></div>
 </div>
-<div class="tele">
-<p style="color:#ccc">Don't Have A Key?</p>
-<p style="margin-top:5px"><a href="https://t.me/Tw1xezz0">👉 https://t.me/Tw1xezz0</a></p>
-<p style="color:#888;font-size:12px;margin-top:8px">Support: <a href="https://t.me/Taimunmalsofficial">@Taimunmalsofficial</a></p>
-</div>
-<div id="colorBar">🎨 Auto Color Mode ON - Color Change Hoche...</div>
-</div>
+
 <div id="insideScreen" class="hidden">
 <div class="top-bar"><div><b>🔥 TAIMUN FF GLORY</b><br><span>Key: <span id="showKey"></span></span></div><div style="text-align:right"><span>Expiry</span><br><b id="showExp" style="color:#ffaa00"></b></div></div>
-<div style="text-align:center;margin-top:8px;font-size:12px;color:#00ccff">📱 Logged In Devices: <b id="showDevices" style="color:#ffaa00">Loading...</b></div>
-<div class="notice"><h3>📣 LATEST UPDATE & NOTICE</h3><p>🔥 <b>Welcome To TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p></div>
+<div style="text-align:center;margin-top:8px;font-size:12px;color:#00ccff">📱 Logged In: <b id="showDevices" style="color:#ffaa00">Loading...</b></div>
+<div id="announceInside"></div>
+<div id="countBox" class="count-box hidden"><h3>⏰ NEXT UPDATE IN</h3><b id="countTime">00:00:00</b></div>
+<div class="notice"><h3>📣 LATEST UPDATE & NOTICE</h3><p id="noticeText">🔥 <b>Welcome To TAIMUN FF GLORY!</b><br>✅ New Update Available - Panel V2.0</p></div>
+<div class="stats"><div class="stat"><b id="statUsers">0+</b><span>Total Users</span></div><div class="stat"><b>4.9⭐</b><span>Rating</span></div><div class="stat"><b>V2.0</b><span>Version</span></div></div>
+<div class="reward-box"><h3>🎁 DAILY REWARD</h3><p style="font-size:13px;margin:6px 0">Ajker Reward Claim Koro!</p><button class="btn-green" style="background:#fff;color:#000" onclick="claimReward()">🎁 CLAIM REWARD</button><p id="rewardMsg" style="font-size:12px;margin-top:8px"></p></div>
 <div class="grid">
 <div class="mini" onclick="scrollToId('sensi')"><span>🎯</span><b>Sensitivity</b><p>Best Aim Setting</p></div>
 <div class="mini" onclick="scrollToId('download')"><span>📥</span><b>Download</b><p>Files & Config</p></div>
 <div class="mini" onclick="scrollToId('support')"><span>💬</span><b>Support</b><p>Help & Contact</p></div>
 <div class="mini" onclick="window.open('https://t.me/Tw1xezz0','_blank')"><span>📢</span><b>Updates</b><p>Telegram Channel</p></div>
+<div class="mini" onclick="scrollToId('rules')"><span>📜</span><b>Rules</b><p>Panel Rules</p></div>
+<div class="mini" onclick="scrollToId('faq')"><span>❓</span><b>FAQ</b><p>Common Q&A</p></div>
 </div>
-<div class="section" id="sensi">
-<h3>🎯 BEST SENSITIVITY SETTINGS</h3>
-<div class="row"><span>General</span><b>190 - 200</b></div>
-<div class="row"><span>Red Dot</span><b>180 - 195</b></div>
-<div class="row"><span>2x Scope</span><b>175 - 185</b></div>
-<div class="row"><span>4x Scope</span><b>170 - 180</b></div>
-<div class="row"><span>Sniper Scope</span><b>60 - 80</b></div>
-<div class="row"><span>Free Look</span><b>200</b></div>
-<div class="row"><span>Gyroscope</span><b>ON - 200</b></div>
-<div class="row"><span>DPI</span><b>480 - 600</b></div>
-<button class="btn-green" style="margin-top:12px" onclick="copySensi()">📋 COPY SENSITIVITY</button>
-</div>
-<div class="section" id="download">
-<h3>📥 DOWNLOAD CENTER</h3>
-<div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config - Updated Today</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
-<div class="dl-item"><div><b>🎯 Sensitivity File</b><p>Pro Player Sensitivity</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
-<div class="dl-item"><div><b>📱 TAIMUN App Update</b><p>Latest Version - V2.0</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div>
-</div>
+<div class="section" id="sensi"><h3>🎯 BEST SENSITIVITY SETTINGS</h3><div id="sensiList"><div class="row"><span>General</span><b>190 - 200</b></div><div class="row"><span>Red Dot</span><b>180 - 195</b></div><div class="row"><span>2x Scope</span><b>175 - 185</b></div><div class="row"><span>4x Scope</span><b>170 - 180</b></div><div class="row"><span>Sniper Scope</span><b>60 - 80</b></div><div class="row"><span>Free Look</span><b>200</b></div><div class="row"><span>Gyroscope</span><b>ON - 200</b></div><div class="row"><span>DPI</span><b>480 - 600</b></div></div><button class="btn-green" style="margin-top:12px" onclick="copySensi()">📋 COPY SENSITIVITY</button></div>
+<div class="section" id="download"><h3>📥 DOWNLOAD CENTER</h3><div id="downloadList"><div class="dl-item"><div><b>🔥 TAIMUN FF Config V2</b><p>Latest Config</p></div><button onclick="window.open('https://t.me/Tw1xezz0','_blank')">Download</button></div></div></div>
 <div id="dynamicFuncs"></div>
-<div class="support-box" id="support"><h3>💬 NEED HELP? SUPPORT</h3><p>Key Problem? Login Problem? Any Issue?</p><p style="font-weight:800">Direct Message Us 👇</p><p style="font-size:11px;margin-top:10px">Reply Time: 10 AM - 11 PM</p></div>
-<div class="tele"><p>Developed By <b style="color:#00ff88">TAIMUN FF</b></p><p style="margin-top:5px"><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p><p style="margin-top:4px"><a href="https://t.me/Taimunmalsofficial">Support: @Taimunmalsofficial</a></p></div>
+<div class="section" id="rules"><h3>📜 PANEL RULES</h3><p style="font-size:13px;line-height:1.8">1. Key Karo Sathe Share Korba Na!<br>2. Ek Key Ek Limit Device e Cholbe!<br>3. Hack / Mod Use Korle Key Ban Hobe!<br>4. Support e Gali Dile Ban!</p></div>
+<div class="section" id="faq"><h3>❓ FAQ</h3><p style="font-size:13px;line-height:1.8"><b>Q: Key Kaj Kortese Na?</b><br>A: Support e Message Dao - @Taimunmalsofficial<br><br><b>Q: Phone Change Korsi?</b><br>A: Admin ke bolo Device Reset kore dibe!<br><br><b>Q: Key Expired?</b><br>A: Notun Key Keno - https://t.me/Tw1xezz0</p></div>
+<div class="support-box" id="support"><h3>💬 NEED HELP? SUPPORT</h3><p>Key Problem? Login Problem?</p><p style="font-weight:800">Direct Message Us 👇</p><button class="btn-green" style="background:#fff;color:#000;margin-top:10px" onclick="window.open('https://t.me/Taimunmalsofficial','_blank')">💬 CHAT ON TELEGRAM</button><p style="font-size:11px;margin-top:10px">Reply Time: 10 AM - 11 PM</p></div>
+<div class="tele"><p>Developed By <b style="color:#00ff88">TAIMUN FF</b></p><p><a href="https://t.me/Tw1xezz0">https://t.me/Tw1xezz0</a></p></div>
 <button class="btn-dark" style="margin-top:15px;margin-bottom:20px" onclick="logout()">Logout</button>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, getDocs, query, where, doc, getDoc, onSnapshot, orderBy, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -118,35 +105,43 @@ const firebaseConfig = { apiKey: "AIzaSyBNILQ33_eRPatEzO4o3yNZ35TnX9jX9jA", auth
 const app = initializeApp(firebaseConfig); const db = getFirestore(app);
 window.scrollToId = (id) => { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
 function showToast(msg){ const t=document.getElementById('toast'); t.innerText=msg; t.style.display="block"; setTimeout(()=>{ t.style.display="none"; },2000); }
+window.closePopup=()=>{ document.getElementById('popup').style.display='none'; }
+window.claimReward=()=>{ const today=new Date().toDateString(); if(localStorage.getItem('taimun_reward')===today){ document.getElementById('rewardMsg').innerText="✅ Ajker Reward Already Claimed! Kal Abar Paba!"; return; } localStorage.setItem('taimun_reward',today); document.getElementById('rewardMsg').innerText="🎉 Reward Claimed! Telegram e Screenshot Pathao - @Taimunmalsofficial"; showToast("🎁 Reward Claimed!"); }
 window.copySensi = async () => { const t="TAIMUN FF SENSITIVITY:\nGeneral: 195\nRed Dot: 190\n2x: 180\n4x: 175\nSniper: 70\nFree Look: 200\nDPI: 500\n- From @Taimunmalsofficial"; try{ await navigator.clipboard.writeText(t); showToast("✅ Copied!"); }catch(e){ let ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); showToast("✅ Copied!"); } }
+// LOAD SETTINGS - Announcement, Notice, Popup, Countdown, Sensi
+onSnapshot(doc(db,"settings","control"), (snap)=>{ if(!snap.exists()) return; const d=snap.data();
+  if(d.announceOn && d.announceText){ const h=`<div class="announce">📣 ${d.announceText}</div>`; document.getElementById('announceLogin').innerHTML=h; document.getElementById('announceInside').innerHTML=h; }
+  if(d.noticeText) document.getElementById('noticeText').innerHTML=d.noticeText;
+  if(d.popupOn && d.popupText){ document.getElementById('popupTitle').innerText=d.popupTitle||"🎁 Special Offer!"; document.getElementById('popupMsg').innerText=d.popupText; document.getElementById('popup').style.display='flex'; }
+  if(d.sensiText){ document.getElementById('sensiList').innerHTML=d.sensiText; }
+  if(d.countdown){ const end=d.countdown; document.getElementById('countBox').classList.remove('hidden'); setInterval(()=>{ let diff=end-Date.now(); if(diff<0) diff=0; let h=Math.floor(diff/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000); document.getElementById('countTime').innerText=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; },1000); }
+});
+onSnapshot(query(collection(db,"downloads"), orderBy("createdAt","desc")), (snap)=>{ let html=""; snap.forEach(d=>{ const f=d.data(); html+=`<div class="dl-item"><div><b>${f.title}</b><p>${f.desc||'Latest File'}</p></div><button onclick="window.open('${f.link}','_blank')">Download</button></div>`; }); if(html) document.getElementById('downloadList').innerHTML=html; });
 window.checkKey = async () => {
   const key=document.getElementById('keyInput').value.trim().toUpperCase(); const msg=document.getElementById('msg');
   if(!key){ msg.innerHTML="❌ Please Enter Your Key"; msg.style.color="#ff0055"; return; }
   msg.innerHTML="⏳ Checking Key..."; msg.style.color="#ffaa00";
-  try{ const maint=await getDoc(doc(db,"settings","maintenance")); if(maint.exists() && maint.data().enabled){ document.getElementById('loginScreen').innerHTML=`<div class="maint"><h2>🛠️ System Under<br>Maintenance</h2><p style="margin-top:12px">${maint.data().message}</p><p style="margin-top:12px">We Are Working To Improve Your Experience.<br>Please Try Again Later.</p><p style="margin-top:15px">Thank You For Your Patience</p><button class="btn-update" onclick="window.open('https://t.me/Tw1xezz0','_blank')">📢 MORE UPDATE</button><p style="font-size:11px;color:#888;margin-top:10px">For Update Join Our Channel</p></div>`; return; } }catch(e){}
+  try{ const maint=await getDoc(doc(db,"settings","maintenance")); if(maint.exists() && maint.data().enabled){ document.getElementById('loginScreen').innerHTML=`<div class="maint"><h2>🛠️ System Under<br>Maintenance</h2><p style="margin-top:12px">${maint.data().message}</p><p style="margin-top:15px">Thank You For Your Patience</p><button class="btn-update" onclick="window.open('https://t.me/Tw1xezz0','_blank')">📢 MORE UPDATE</button></div>`; return; } }catch(e){}
   const q=query(collection(db,"keys"), where("key","==",key)); const snap=await getDocs(q);
   if(snap.empty){ msg.innerHTML="❌ Invalid Key! Buy From @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
   let data=null; let docId=""; snap.forEach(d=>{ data=d.data(); docId=d.id; });
-  if(Date.now()>data.expireAt){ msg.innerHTML="❌ Key Expired! Buy New Key - @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
-  // DEVICE LIMIT CHECK
-  let deviceId = localStorage.getItem('taimun_device_id');
-  if(!deviceId){ deviceId='DEV-'+Math.random().toString(36).substring(2,10).toUpperCase()+Date.now().toString().slice(-4); localStorage.setItem('taimun_device_id', deviceId); }
-  let devices = data.devices || []; let limit = data.deviceLimit || 9999;
-  let isNewDevice = !devices.includes(deviceId);
-  if(isNewDevice && devices.length >= limit){ msg.innerHTML="❌ Device Limit Reached! This Key Already Used In "+limit+" Device(s). Contact @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
-  if(isNewDevice){ try{ await updateDoc(doc(db,"keys",docId), {devices:[...devices, deviceId]}); devices=[...devices, deviceId]; }catch(e){} }
+  if(data.banned){ msg.innerHTML="❌ This Key Is BANNED! Contact Support"; msg.style.color="#ff0055"; return; }
+  if(Date.now()>data.expireAt){ msg.innerHTML="❌ Key Expired! Buy New Key"; msg.style.color="#ff0055"; return; }
+  let deviceId = localStorage.getItem('taimun_device_id'); if(!deviceId){ deviceId='DEV-'+Math.random().toString(36).substring(2,10).toUpperCase()+Date.now().toString().slice(-4); localStorage.setItem('taimun_device_id', deviceId); }
+  let devices = data.devices || []; let limit = data.deviceLimit || 9999; let isNew=!devices.includes(deviceId);
+  if(isNew && devices.length >= limit){ msg.innerHTML="❌ Device Limit Reached! Used In "+limit+" Device(s). Contact @Taimunmalsofficial"; msg.style.color="#ff0055"; return; }
+  if(isNew){ try{ await updateDoc(doc(db,"keys",docId), {devices:[...devices, deviceId]}); devices=[...devices, deviceId]; }catch(e){} }
   document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('insideScreen').classList.remove('hidden');
   document.getElementById('showKey').innerText=data.key; document.getElementById('showExp').innerText=new Date(data.expireAt).toLocaleString();
-  let devShow = limit>=9999 ? devices.length+" Device (Unlimited)" : devices.length+" / "+limit+" Device";
-  document.getElementById('showDevices').innerText=devShow;
+  document.getElementById('showDevices').innerText = limit>=9999 ? devices.length+" Device (Unlimited)" : devices.length+" / "+limit+" Device";
   localStorage.setItem('taimun_key',key); loadFuncs();
 }
 window.logout=()=>{ localStorage.removeItem('taimun_key'); location.reload(); }
 function loadFuncs(){ onSnapshot(query(collection(db,"functions"), orderBy("createdAt","desc")), (snap)=>{ let html=""; snap.forEach(d=>{ const f=d.data(); html+=`<div class="section"><h3>🔥 ${f.title}</h3><p style="font-size:13px;line-height:1.6">${f.desc}</p><button class="btn-green" style="margin-top:10px" onclick="window.open('${f.link}','_blank')">${f.btn}</button></div>`; }); const el=document.getElementById('dynamicFuncs'); if(el) el.innerHTML=html; }); }
 loadFuncs(); const saved=localStorage.getItem('taimun_key'); if(saved){ document.getElementById('keyInput').value=saved; }
-// AUTO COLOR - BODY BACKGROUND O CHANGE HOBE
-let colors=["#0a0a12","#0a1210","#120a12","#0a0f1a","#12100a"];
-let ci=0; setInterval(()=>{ document.body.style.background=colors[ci%colors.length]; ci++; },4000);
+// STATS - Total Users = Total Keys Count
+onSnapshot(collection(db,"keys"), (snap)=>{ document.getElementById('statUsers').innerText=snap.size+"+"; });
+let colors=["#0a0a12","#0a1210","#120a12","#0a0f1a","#12100a"]; let ci=0; setInterval(()=>{ document.body.style.background=colors[ci%colors.length]; ci++; },4000);
 </script>
 </body>
 </html>
